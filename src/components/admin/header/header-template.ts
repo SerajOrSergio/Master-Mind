@@ -11,7 +11,15 @@ export const pageHtml = `
         </button>
         <!-- Logo image removed (role is shown in the sidebar menu) -->
       </div>
-      <button id="undo-btn" class="undo-btn btn btn-outline-secondary btn-sm ms-2">Undo</button>
+      <div class="header-actions d-flex align-items-center">
+        <div class="notification-wrap">
+          <button class="notification-btn" type="button" aria-label="Notifications" title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-badge" hidden>0</span>
+          </button>
+        </div>
+        <button id="undo-btn" class="undo-btn btn btn-outline-secondary btn-sm">Undo</button>
+      </div>
     </div>
   </nav>
   <!-- Desktop header (optional, can be styled as needed) -->
@@ -19,7 +27,15 @@ export const pageHtml = `
     <div class="d-flex align-items-center">
       <!-- Logo image removed (role is shown in the sidebar menu) -->
     </div>
-    <button id="undo-btn-desktop" class="undo-btn btn btn-outline-secondary btn-sm ms-2">Undo</button>
+    <div class="header-actions d-flex align-items-center">
+      <div class="notification-wrap">
+        <button class="notification-btn" type="button" aria-label="Notifications" title="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="notification-badge" hidden>0</span>
+        </button>
+      </div>
+      <button id="undo-btn-desktop" class="undo-btn btn btn-outline-secondary btn-sm">Undo</button>
+    </div>
   </div>
   
   <script src="/src/components/admin/2.0-design/2.0design.js"></script>

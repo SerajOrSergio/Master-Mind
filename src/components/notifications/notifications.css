@@ -1,0 +1,242 @@
+/* Header notification bell + panel + login reminder popup.
+   Shared by the admin and receptionist portals and matching the 2.0
+   (Project1) theme: cream hover, white rounded cards, #E8E0D3 borders and
+   the #6C4DF6 purple accent. */
+
+.header-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.notification-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Ghost icon button — no Bootstrap outline box, just a rounded hover tile. */
+.notification-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #6B645A;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.notification-btn i {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.notification-btn:hover {
+  background: #F2EDE3;
+  color: #1C1814;
+}
+
+.notification-btn:focus {
+  outline: none;
+}
+
+.notification-btn:focus-visible {
+  background: #F2EDE3;
+  border-color: #D8CDBB;
+  color: #1C1814;
+  outline: none;
+}
+
+/* Something is waiting — give the bell the 2.0 purple accent. */
+.notification-btn.has-pending {
+  color: #6C4DF6;
+}
+
+.notification-btn.has-pending:hover {
+  background: rgba(108, 77, 246, 0.1);
+  color: #5737E8;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #6C4DF6;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1080;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid #E8E0D3;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(28, 24, 20, 0.14);
+}
+
+.notification-panel-header {
+  padding: 0.75rem 0.9rem 0.65rem;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: #1C1814;
+  border-bottom: 1px solid #F0EBE2;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  color: #1C1814;
+  text-decoration: none;
+  border-bottom: 1px solid #F5F1EA;
+  transition: background 0.15s ease;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.notification-item:hover,
+.notification-item:focus {
+  background: #F7F3EC;
+  color: #1C1814;
+  text-decoration: none;
+}
+
+.notification-item-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(108, 77, 246, 0.1);
+  color: #6C4DF6;
+  font-size: 0.95rem;
+}
+
+.notification-item-text {
+  flex: 1;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: #6B645A;
+}
+
+.notification-item-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(108, 77, 246, 0.1);
+  color: #6C4DF6;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.notification-empty {
+  padding: 1rem 0.9rem;
+  font-size: 0.82rem;
+  color: #96907F;
+}
+
+/* 5-second reminder that pops up after login when there is work waiting. */
+.mm-notify-popup {
+  position: fixed;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  z-index: 1090;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid #E8E0D3;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(28, 24, 20, 0.16);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mm-notify-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mm-notify-popup-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid #F0EBE2;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1C1814;
+}
+
+.mm-notify-popup-header i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(108, 77, 246, 0.1);
+  color: #6C4DF6;
+  font-size: 0.9rem;
+}
+
+.mm-notify-popup-close {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #96907F;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mm-notify-popup-close:hover {
+  background: #F2EDE3;
+  color: #1C1814;
+}
+
+/* The 2.0 header is white in both themes, so the badge ring stays white. */
+body.dark-mode.gradient-glassmorphism .notification-badge {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+body.dark-mode.gradient-glassmorphism .notification-btn {
+  color: #1C1814;
+}
+
+body.dark-mode.gradient-glassmorphism .notification-btn.has-pending {
+  color: #6C4DF6;
+}

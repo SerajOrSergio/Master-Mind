@@ -26,9 +26,17 @@ import classesApi from './classes-api';
 import topicsApi from './topics-api';
 import studyClicksApi from './study-clicks-api';
 import pastPapersApi from './past-papers-api';
+import munApi from './mun-api';
+import munPaymentsApi from './mun-payments-api';
 import { syncPaymentsWithStudents } from './payments-sync';
+import { ensureDatabaseFiles } from './ensure-database';
 import { dbDir } from './paths';
 const app = express();
+
+// Make sure every collection file the pages read exists before a single
+// request is served. Importing another centre's database (which may not have
+// files for features it never used) then still loads on every page.
+ensureDatabaseFiles();
 
 app.use(express.json()); // Parse JSON bodies for all routes (must be before any route definitions)
 
@@ -126,6 +134,12 @@ studyClicksApi(app);
 
 // --- Past Papers API ---
 pastPapersApi(app);
+
+// --- Mun API ---
+munApi(app);
+
+// --- Mun Payments API (separate ledger, not the session-form payments) ---
+munPaymentsApi(app);
 
 // --- Teachers API ---
 teachersApi(app);
@@ -674,8 +688,18 @@ app.use('/api/topics', topicsApi);
 app.use(express.json());
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
-  const adminData = JSON.parse(fs.readFileSync(path.join(dbDir(), 'site_access/admin.json'), 'utf8'));
-  const teacherPortalData = JSON.parse(fs.readFileSync(path.join(dbDir(), 'site_access/teacher.json'), 'utf8'));
+  // A replaced database may not carry site_access yet: read it defensively so
+  // login answers "wrong credentials" instead of crashing with a 500.
+  const readAccess = (file: string): any => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(dbDir(), 'site_access', file), 'utf8')) || {};
+    } catch (e) {
+      console.error(`[login] Could not read site_access/${file}:`, e && e.message);
+      return {};
+    }
+  };
+  const adminData = readAccess('admin.json');
+  const teacherPortalData = readAccess('teacher.json');
   let receptionistData: any = [];
   try {
     receptionistData = JSON.parse(fs.readFileSync(path.join(dbDir(), 'site_access/receptionist.json'), 'utf8'));

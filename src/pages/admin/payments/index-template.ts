@@ -31,7 +31,7 @@ export const pageHtml = `
         <div class="payments-toolbar">
           <div>
             <div class="page-title">Payments</div>
-            <div class="page-subtitle">New session forms waiting for a Price Tag and Amount. Set them here, then choose Paid, Partial or Unpaid — the row moves to that page.</div>
+            <div class="page-subtitle">Session forms with students still waiting for a price. Set the Price Tag and Amount here, then choose Paid, Partial or Unpaid — the row moves to that page and leaves this list.</div>
           </div>
           <button class="btn btn-primary" id="exportExcelBtn"><i class="bi bi-download me-1"></i>Export Excel Log</button>
         </div>

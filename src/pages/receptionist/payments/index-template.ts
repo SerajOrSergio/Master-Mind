@@ -47,7 +47,7 @@ export const pageHtml = `
         <!-- Title -->
         <div class="page-title mb-1">Payments</div>
         <div class="page-subtitle mb-3 text-muted">
-          New session forms waiting for a Price Tag and Amount. Set them here, then choose Paid, Partial or Unpaid — the row moves to that page.
+          Session forms with students still waiting for a price. Set the Price Tag and Amount here, then choose Paid, Partial or Unpaid — the row moves to that page and leaves this list.
         </div>
   
         <!-- Actions -->

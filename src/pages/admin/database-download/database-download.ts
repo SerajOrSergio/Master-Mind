@@ -2,6 +2,7 @@
 const databaseFiles = [
   'classes.json',
   'grades.json',
+  'mun.json',
   'pricing.json',
   'receptionist-page-access.json',
   'settings.json',

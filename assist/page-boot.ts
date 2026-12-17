@@ -50,6 +50,14 @@ if (headerUrl && containerId) {
         };
         mod.setupBurgerMenu?.();
       }
+      // The bell only exists in the admin/receptionist headers; the module
+      // itself bails out when it finds no .notification-btn.
+      if (document.querySelector('.notification-btn')) {
+        const mod = (await import('/assist/notification-manager.js')) as {
+          setupNotifications?: () => Promise<void>;
+        };
+        await mod.setupNotifications?.();
+      }
     })
     .catch(err => console.warn('Header boot failed:', err));
 }

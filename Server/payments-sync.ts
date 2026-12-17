@@ -57,6 +57,21 @@ function teacherKey(teacher) {
   return normalizeName(`${asText(teacher && teacher.firstName)} ${asText(teacher && teacher.lastName)}`);
 }
 
+// Subjects are compared token by token so 'English' and 'English Hl' describe
+// the same subject, while different subjects, or different levels of the same
+// subject, never match each other. Same rule as the Paid page and session form.
+function subjectTokens(value) {
+  return asText(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+}
+
+function subjectCovers(planSubject, paymentSubject) {
+  const a = subjectTokens(planSubject);
+  const b = subjectTokens(paymentSubject);
+  if (!a.length || !b.length) return false;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  return shorter.every((token, i) => token === longer[i]);
+}
+
 // Overlay students.json onto the payment rows. Returns how many rows changed.
 export function applyStudentDataToPayments(payments, students) {
   const byId = new Map();
@@ -119,28 +134,51 @@ export function applyTeacherCutRatesToPayments(payments, teachers) {
   return changed;
 }
 
-// Lookup index for "this student has a subscription" — matched by student id
-// first, then by normalized full name (subscription.json stores both).
+// Lookup index of a student's subscription plans — matched by student id, then
+// by normalized full name (subscription.json stores both). Each entry keeps the
+// plan's subject so a plan can only pay for ITS OWN subject: an English package
+// never settles a Math session. A plan with no subject (an "all subjects" or
+// legacy plan) covers every subject.
 export function subscriptionIndex(subscriptions) {
-  const ids = new Set();
-  const names = new Set();
+  const byId = new Map();
+  const byName = new Map();
+  const add = (map, key, subject) => {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push({ subject });
+  };
   (subscriptions || []).forEach(sub => {
     if (!sub) return;
+    const subject = normalizeName(sub.subject);
     if (sub.studentId !== undefined && sub.studentId !== null && String(sub.studentId) !== '') {
-      ids.add(String(sub.studentId));
+      add(byId, String(sub.studentId), subject);
     }
     const name = normalizeName(sub.studentFullName);
-    if (name) names.add(name);
+    if (name) add(byName, name, subject);
   });
-  return { ids, names };
+  return { byId, byName };
 }
 
-export function isSubscribedPayment(payment, index) {
-  if (!payment || !index) return false;
-  if (payment.studentId !== undefined && payment.studentId !== null && index.ids.has(String(payment.studentId))) {
-    return true;
+// Every plan the payment's student holds (deduplicated by object).
+function studentPlans(payment, index) {
+  const plans = [];
+  if (!payment || !index) return plans;
+  if (payment.studentId !== undefined && payment.studentId !== null) {
+    (index.byId.get(String(payment.studentId)) || []).forEach(plan => plans.push(plan));
   }
-  return index.names.has(normalizeName(payment.studentName));
+  (index.byName.get(normalizeName(payment.studentName)) || []).forEach(plan => {
+    if (plans.indexOf(plan) === -1) plans.push(plan);
+  });
+  return plans;
+}
+
+// Does this payment's student hold a plan that covers the payment's subject?
+export function isSubscribedPayment(payment, index) {
+  const plans = studentPlans(payment, index);
+  if (!plans.length) return false;
+  const subject = normalizeName(payment && payment.subject);
+  // A legacy row with no subject cannot be compared, so any plan settles it.
+  if (!subject) return true;
+  return plans.some(plan => !plan.subject || subjectCovers(plan.subject, subject));
 }
 
 // The single rule every payment page buckets by:
@@ -149,13 +187,25 @@ export function isSubscribedPayment(payment, index) {
 //             re-derived from the numbers, so typing a price tag or an amount
 //             cannot pull a row out of the Payments page behind the user's back.
 //   Pending — never assigned yet; the row is still in the Payments intake list.
-//   A row whose student holds a subscription counts as Paid (already settled
-//   when the package was bought).
+//   A row whose student holds a subscription FOR THIS SUBJECT counts as Paid
+//   (already settled when the package was bought).
 export function derivePaymentStatus(payment, index) {
   if (!payment) return 'Pending';
   const status = asText(payment.status).trim().toLowerCase();
-  if (status === 'paid') return 'Paid';
-  if (isSubscribedPayment(payment, index)) return 'Paid';
+  const covered = isSubscribedPayment(payment, index);
+  if (status === 'paid') {
+    if (covered) return 'Paid';
+    // Older builds marked every subscriber's rows Paid whatever the subject.
+    // A row whose student holds plans but none for this subject, and that has
+    // no money of its own, is that stale mark: send it back to the Payments
+    // intake page to be priced. A student with no plan at all keeps the Paid
+    // status the office gave them.
+    if (studentPlans(payment, index).length && !(Number(payment.priceTag) > 0) && !(Number(payment.amount) > 0)) {
+      return 'Pending';
+    }
+    return 'Paid';
+  }
+  if (covered) return 'Paid';
   // Nothing priced and nothing collected: this row was never assigned by
   // hand (an old sync may have written Partial/Unpaid from the numbers alone).
   // Send it back to the Payments intake page where it can be priced.
@@ -208,7 +258,8 @@ export function applySubscriptionPricesToPayments(payments, subscriptions) {
   (subscriptions || []).forEach(sub => {
     if (!sub) return;
     if (sub.studentId !== undefined && sub.studentId !== null && String(sub.studentId) !== '') {
-      byId.set(String(sub.studentId), sub);
+      if (!byId.has(String(sub.studentId))) byId.set(String(sub.studentId), []);
+      byId.get(String(sub.studentId)).push(sub);
     }
     const name = normalizeName(sub.studentFullName);
     if (!name) return;
@@ -216,41 +267,59 @@ export function applySubscriptionPricesToPayments(payments, subscriptions) {
     byName.get(name).push(sub);
   });
 
-  // Same pick as the Paid page: subject-matching subscription first, then an
-  // "all subjects" one, then whatever the student has.
+  // Same pick as the Paid page: the plan for THIS subject first, then an
+  // "all subjects" one. A plan for another subject never lends its price to
+  // this row, so an English package cannot value a Math session.
   const priceFor = (payment) => {
     const candidates = [];
-    if (payment.studentId !== undefined && payment.studentId !== null && byId.has(String(payment.studentId))) {
-      candidates.push(byId.get(String(payment.studentId)));
+    if (payment.studentId !== undefined && payment.studentId !== null) {
+      (byId.get(String(payment.studentId)) || []).forEach(s => candidates.push(s));
     }
-    const named = byName.get(normalizeName(payment.studentName));
-    if (named) named.forEach(s => { if (candidates.indexOf(s) === -1) candidates.push(s); });
-    if (!candidates.length) return null;
+    (byName.get(normalizeName(payment.studentName)) || []).forEach(s => {
+      if (candidates.indexOf(s) === -1) candidates.push(s);
+    });
+    if (!candidates.length) return { link: null, hasPlans: false };
     const subject = normalizeName(payment.subject);
     if (subject) {
-      const subjectMatch = candidates.find(s => normalizeName(s.subject) === subject);
-      const priced = subscriptionPriceOf(subjectMatch);
-      if (priced) return priced;
+      const exact = candidates.find(s => normalizeName(s.subject) === subject);
+      if (exact) return { link: subscriptionPriceOf(exact), hasPlans: true };
+      const covering = candidates.filter(s => subjectCovers(s.subject, payment.subject));
+      if (covering.length === 1) return { link: subscriptionPriceOf(covering[0]), hasPlans: true };
     }
     const allSubjects = candidates.filter(s => !normalizeName(s.subject));
     for (let i = 0; i < allSubjects.length; i++) {
       const priced = subscriptionPriceOf(allSubjects[i]);
-      if (priced) return priced;
+      if (priced) return { link: priced, hasPlans: true };
     }
-    return subscriptionPriceOf(candidates[0]);
+    // A legacy row with no subject may still take the student's plan price.
+    if (!subject) return { link: subscriptionPriceOf(candidates[0]), hasPlans: true };
+    return { link: null, hasPlans: true };
   };
 
   let changed = 0;
   (payments || []).forEach(p => {
     if (!p) return;
-    const link = priceFor(p);
+    const pick = priceFor(p);
+    const link = pick.link;
     const nextPrice = link ? link.price : '';
     const nextPackage = link && link.packageAmount ? link.packageAmount : '';
     let rowChanged = false;
     if (nextPrice === '') {
-      // No price on the subscription (removed or not filled in yet): drop the
-      // stale link so an old price never keeps showing on the card.
-      if (p.subscriptionPrice !== undefined) { delete p.subscriptionPrice; rowChanged = true; }
+      // No price on the matching subscription (removed, not filled in yet, or
+      // the row belongs to another subject): drop the stale link so an old
+      // price never keeps showing on the card. When the old link is what put
+      // money on this row, clear that money too — it was never cash paid for
+      // this session, so the row belongs back on the Payments intake page.
+      if (p.subscriptionPrice !== undefined) {
+        const stale = p.subscriptionPrice;
+        if (pick.hasPlans) {
+          if (same(p.priceTag, stale)) { p.priceTag = 0; rowChanged = true; }
+          if (same(p.amount, stale)) { p.amount = 0; rowChanged = true; }
+          if (p.subscriptionStatement !== undefined) { delete p.subscriptionStatement; rowChanged = true; }
+        }
+        delete p.subscriptionPrice;
+        rowChanged = true;
+      }
     } else if (!same(p.subscriptionPrice, nextPrice)) {
       p.subscriptionPrice = nextPrice;
       rowChanged = true;
@@ -292,10 +361,12 @@ export function syncPaymentsWithStudents() {
     if (!Array.isArray(payments) || payments.length === 0) return 0;
     const studentChanges = applyStudentDataToPayments(payments, Array.isArray(students) ? students : []);
     const rateChanges = applyTeacherCutRatesToPayments(payments, Array.isArray(teachers) ? teachers : []);
-    const statusChanges = applyPaymentStatuses(payments, Array.isArray(subscriptions) ? subscriptions : []);
     // Filling in a subscription price relinks it to that student's sessions, so
-    // their cards show the price and the teacher cut without a re-save.
+    // their cards show the price and the teacher cut without a re-save. Runs
+    // BEFORE the statuses: a link that no longer matches the subject takes its
+    // subscriber-derived money off the row, and the status must see that.
     const priceChanges = applySubscriptionPricesToPayments(payments, Array.isArray(subscriptions) ? subscriptions : []);
+    const statusChanges = applyPaymentStatuses(payments, Array.isArray(subscriptions) ? subscriptions : []);
     const changed = studentChanges + rateChanges + statusChanges + priceChanges;
     if (changed > 0) {
       writeJson(PAYMENTS_PATH, payments);

@@ -40,6 +40,75 @@ export const css = `
   .sidebar:hover::-webkit-scrollbar-track {
     background: #fff;
   }
+  /* Mun submenu (Mun Payments / Partial / Unpaid / Paid)
+     Parent row with a chevron, children on a vertical rail with bullet dots —
+     the same tree style as the reference sidebar. */
+  .sidebar .mun-menu-group {
+    position: relative;
+  }
+  .sidebar .nav-link .mun-menu-chevron {
+    margin-left: auto;
+    font-size: 0.8rem;
+    opacity: 0.75;
+    transition: transform 0.18s ease;
+  }
+  .sidebar .mun-menu-group.mun-collapsed .mun-menu-chevron {
+    transform: rotate(-90deg);
+  }
+  .sidebar .mun-menu-group.mun-collapsed .mun-submenu {
+    display: none;
+  }
+  .sidebar .mun-submenu {
+    position: relative;
+    gap: 1px;
+    margin: 2px 0 6px 1.05rem;
+    padding-left: 1.15rem;
+    border-left: 1px solid #e3e5e8;
+  }
+  .sidebar .mun-submenu .nav-link {
+    position: relative;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: 0.4rem;
+    color: #6b7280;
+    font-weight: 500;
+  }
+  .sidebar .mun-submenu .nav-link::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.15rem + 3px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6C4DF6;
+    opacity: 0.8;
+  }
+  /* The parent keeps the solid highlight while a child page is open, like the
+     reference; the selected child is marked with purple text + a bright dot. */
+  .sidebar-links .mun-submenu .nav-link.active {
+    background: transparent;
+    color: #6C4DF6 !important;
+    font-weight: 650;
+  }
+  .sidebar-links .mun-submenu .nav-link.active::before {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(108, 77, 246, 0.18);
+  }
+  body.dark-mode.gradient-glassmorphism .sidebar .mun-submenu {
+    border-left-color: rgba(255, 255, 255, 0.14);
+  }
+  body.dark-mode.gradient-glassmorphism .sidebar .mun-submenu .nav-link {
+    color: rgba(250, 247, 242, 0.55);
+  }
+  body.dark-mode.gradient-glassmorphism .sidebar .mun-submenu .nav-link:hover {
+    color: #FAF7F2;
+  }
+  body.dark-mode.gradient-glassmorphism .sidebar .mun-submenu .nav-link.active {
+    background: transparent;
+    color: #C9B8FF !important;
+  }
   /* Custom: Offcanvas sidebar as curtain on mobile */
   @media (max-width: 767.98px) {
     .offcanvas.offcanvas-start {

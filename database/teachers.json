@@ -366,5 +366,25 @@
     ],
     "password": "12345",
     "cutRate": "40"
+  },
+  {
+    "id": 25,
+    "firstName": "Essam",
+    "lastName": "Zabati",
+    "phoneNumber": "0927762174",
+    "email": "essam.elznati@gmail.com",
+    "salary": "0",
+    "notes": "",
+    "subjects": [
+      "English",
+      "Geography",
+      "Geography Hl",
+      "Geography Ol",
+      "History",
+      "Math",
+      "Science"
+    ],
+    "password": "12345",
+    "cutRate": "40"
   }
 ]

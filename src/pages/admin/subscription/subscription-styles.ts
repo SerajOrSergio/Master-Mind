@@ -214,24 +214,147 @@ export const css = `
     }
   }
   
-  /* ================= ADD SUBJECT EDITOR ROW =================
-     Inline editor that opens under a student row to add another
+  /* ================= STUDENT CARDS WITH PLAN SUB-TABLES =================
+     A student's name appears once in the card header; every subject plan they
+     bought sits in a compact sub-table underneath it, so a student with more
+     than one subject is never repeated row after row.
+
+     Colours follow the shared 2.0 theme used by the other pages: white panels
+     on a cream canvas, warm ink text and the purple accent used sparingly — no
+     bright purple header fills. */
+  .sub-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  /* Searchable student dropdown (Choices.js) — same control as the Teacher
+     Absence page, so it opens the full list of subscribed students and its
+     inner search field narrows that list as you type. */
+  .sub-filter {
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+  .sub-filter .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6B645A;
+  }
+  .sub-filter .form-select {
+    border-radius: 10px;
+  }
+  .sub-filter .choices {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .sub-search-meta {
+    font-size: 12px;
+    color: #6B645A;
+  }
+
+  .subscriptions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .sub-empty {
+    background: #fff;
+    border: 1px dashed #E8E0D3;
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .sub-student-card {
+    background: #fff;
+    border: 1px solid #E8E0D3;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(28, 24, 20, 0.06);
+    overflow: hidden;
+  }
+  .sub-student-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border-bottom: 1px solid #EFE9DE;
+  }
+  .sub-student-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .sub-student-avatar {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F2EDE3;
+    border: 1px solid #E8E0D3;
+    color: #6C4DF6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .sub-student-name {
+    font-size: 15.5px;
+    font-weight: 650;
+    color: #1C1814;
+    line-height: 1.2;
+    cursor: pointer;
+    border-bottom: 1px dashed transparent;
+  }
+  .sub-student-name:hover { border-bottom-color: #C9BFAE; }
+  .sub-student-meta {
+    font-size: 12px;
+    color: #6B645A;
+  }
+  .sub-plan-table {
+    margin: 0;
+  }
+  .sub-plan-table thead th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6B645A;
+    background: #F7F3EB;
+    border-bottom: 1px solid #E8E0D3;
+    white-space: nowrap;
+    padding: 8px 10px;
+  }
+  .sub-plan-table td {
+    vertical-align: middle;
+    font-size: 0.95rem;
+    padding: 8px 10px;
+    color: #1C1814;
+  }
+  .sub-plan-table tbody tr:last-child td { border-bottom: 0; }
+  .sub-plan-actions { white-space: nowrap; }
+  .sub-plan-actions .btn + .btn { margin-left: 0.25rem; }
+  .editable-subject-cell,
+  .editable-price-cell { cursor: pointer; }
+
+  /* ================= ADD SUBJECT EDITOR =================
+     Inline editor that opens inside a student's card to add another
      subject + price subscription for that student. */
-  tr.add-subject-editor-row td {
-    background: #f1f5ff;
-    border-left: 3px solid #6C4DF6;
-    text-align: left;
+  .add-subject-editor-panel {
+    background: #FBF9F4;
+    border-top: 1px solid #EFE9DE;
+    padding: 0.65rem 1rem;
   }
   .add-subject-field .form-label {
     font-size: 12px;
-    color: #555;
-  }
-  body.dark-mode.gradient-glassmorphism tr.add-subject-editor-row td {
-    background: rgba(150, 100, 255, 0.1);
-    border-left: 3px solid #9632ff;
-  }
-  body.dark-mode.gradient-glassmorphism .add-subject-field .form-label {
-    color: rgba(255, 255, 255, 0.75);
+    color: #6B645A;
   }
 `;
 export const cssFile = 'subscription.css';

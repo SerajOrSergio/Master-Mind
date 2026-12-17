@@ -70,15 +70,42 @@ async function rec_payments_fetchJson(url) {
   return await res.json();
 }
 
+// Optional collection: a database imported from another centre may not have
+// every file (e.g. never used subscriptions). A missing file must never stop
+// the payments list from rendering, so it counts as an empty list.
+async function rec_payments_fetchJsonOptional(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
 // New session-form rows waiting for the office to set a price.
-// Only an explicit status assignment moves a row off this page: a row stays in
-// the intake worklist until someone clicks Paid / Partial / Unpaid (or
-// subscribes the student). Typing a price tag or amount alone must never make
-// the other students on the form disappear.
+// Only an explicit status assignment buckets a row: a row stays in the intake
+// worklist until someone clicks Paid / Partial / Unpaid (or subscribes the
+// student). Typing a price tag or amount alone must never make the other
+// students on the form disappear.
 function isNewPaymentRow(row) {
   if (!row) return false;
   const status = String(row.status || '').trim().toLowerCase();
   return status === '' || status === 'pending';
+}
+
+// Small status chip for a student row. This page lists every saved session
+// form, so each row keeps its bucket visible: Pending = waiting for a price,
+// Paid / Partial / Unpaid = already assigned by the office.
+function rec_payments_statusBadge(row) {
+  const status = String((row && row.status) || '').trim();
+  const key = status.toLowerCase();
+  if (!key || key === 'pending') return '';
+  const cls = key === 'paid' ? 'bg-success'
+    : key === 'partial' ? 'bg-warning text-dark'
+    : key === 'unpaid' ? 'bg-danger' : 'bg-secondary';
+  return `<span class="badge ${cls} ms-1">${rec_payments_escapeHtmlText(status)}</span>`;
 }
 
 // Fetch subscriptions once and cache
@@ -90,6 +117,42 @@ async function rec_payments_fetchSubscriptions() {
   } catch {
     rec_payments_subscriptionData = [];
   }
+}
+
+// Subjects are compared token by token so 'English' and 'English Hl' describe
+// the same subject, while different levels (English Ol / English Hl) never
+// match each other.
+function rec_payments_subjectTokens(value) {
+  return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+}
+function rec_payments_subjectCovers(planSubject, sessionSubject) {
+  const a = rec_payments_subjectTokens(planSubject);
+  const b = rec_payments_subjectTokens(sessionSubject);
+  if (!a.length || !b.length) return false;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  return shorter.every((token, i) => token === longer[i]);
+}
+
+// The subscription that pays for a row: the plan for THIS session's subject,
+// otherwise an "all subjects" plan. A Math-only plan never shows up — and the
+// "Subscribed" button stays available — on an English card.
+function rec_payments_findSubscription(rows, studentName, studentId, subject) {
+  const nameNorm = String(studentName || '').trim().toLowerCase();
+  const candidates = (rows || []).filter(sub => {
+    if (studentId !== undefined && studentId !== null && String(studentId) !== '' &&
+        sub.studentId !== undefined && sub.studentId !== null && String(sub.studentId) === String(studentId)) {
+      return true;
+    }
+    return !!nameNorm && String(sub.studentFullName || '').trim().toLowerCase() === nameNorm;
+  });
+  const wanted = String(subject || '').trim().toLowerCase();
+  if (wanted) {
+    const exact = candidates.find(sub => String(sub.subject || '').trim().toLowerCase() === wanted);
+    if (exact) return exact;
+    const sameSubject = candidates.filter(sub => rec_payments_subjectCovers(sub.subject, subject));
+    if (sameSubject.length === 1) return sameSubject[0];
+  }
+  return candidates.find(sub => !String(sub.subject || '').trim()) || null;
 }
 
 function rec_payments_formatDate(dateStr, withTime = false) {
@@ -144,16 +207,39 @@ function hoursFromTimeWindow(windowStr) {
   return mins > 0 ? mins / 60 : 0;
 }
 
-// Small dialog behind the "Subscribed" button: pick the plan type (classes or
-// hours) and how many units the package holds. Resolves to null when cancelled.
-function openSubscribeSetupDialog(defaultPrice): Promise<any> {
+// How much a student's plan loses for one saved session — the same rule the
+// server uses when it increments usage: a typed Hours value that is not the
+// form's default 1 wins, otherwise the session's time window decides.
+function rec_payments_consumedHours(rowStudent, windowStr) {
+  const windowHours = hoursFromTimeWindow(windowStr);
+  const typed = Number(rowStudent && rowStudent.hours);
+  const typedValid = Number.isFinite(typed) && typed > 0;
+  if (typedValid && Math.abs(typed - 1) > 0.0001) return typed;
+  if (windowHours > 0) return windowHours;
+  return typedValid ? typed : 1;
+}
+
+// What a brand-new plan starts with: the session already saved on this card.
+// Classes plans start at 1 class, hours plans at this session's hours (never
+// more than the package itself).
+function rec_payments_firstUse(rowStudent, windowStr, planType, packageAmount) {
+  const sessionUse = planType === 'hours' ? rec_payments_consumedHours(rowStudent, windowStr) : 1;
+  return Math.round(Math.min(sessionUse, packageAmount) * 100) / 100;
+}
+
+// Small dialog behind the "Subscribed" button: pick the subject the plan
+// covers (blank = all subjects), the plan type (classes or hours) and how many
+// units the package holds. Resolves to null when cancelled.
+function openSubscribeSetupDialog(defaultPrice, defaultSubject): Promise<any> {
   return new Promise<any>((resolve: any) => {
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(28,24,20,.45);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;';
     overlay.innerHTML = `
       <div style="background:#fff;border-radius:16px;max-width:430px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(28,24,20,.25);text-align:left;">
         <div style="font-weight:800;font-size:1.05rem;color:#1C1814;">Set up subscription</div>
-        <div style="color:#6b7280;font-size:.85rem;margin:2px 0 14px;">Pick the plan this student is buying. This session counts as the first use.</div>
+        <div style="color:#6b7280;font-size:.85rem;margin:2px 0 14px;">Pick the plan this student is buying. The session on this card counts as the first use.</div>
+        <label style="font-weight:600;font-size:.85rem;color:#374151;">Subject <span style="font-weight:400;color:#6b7280;">(blank = all subjects)</span></label>
+        <select class="js-sub-subject form-select form-select-sm mb-2"></select>
         <label style="font-weight:600;font-size:.85rem;color:#374151;">Plan type</label>
         <select class="js-sub-type form-select form-select-sm mb-2">
           <option value="classes">Classes</option>
@@ -170,7 +256,34 @@ function openSubscribeSetupDialog(defaultPrice): Promise<any> {
       </div>`;
     document.body.appendChild(overlay);
     const typeSel = overlay.querySelector('.js-sub-type') as HTMLSelectElement;
+    const subjectSel = overlay.querySelector('.js-sub-subject') as HTMLSelectElement;
     const pkgLabel = overlay.querySelector('.js-sub-pkg-label');
+    // The card's subject is pre-picked so the plan covers the class the student
+    // actually took; 'All subjects (any)' (blank) is always offered, and every
+    // other subject can be picked instead. Works the same for both plan types.
+    const addSubjectOption = (value, label, selected) => {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = label;
+      opt.selected = !!selected;
+      subjectSel.appendChild(opt);
+    };
+    if (subjectSel) {
+      if (defaultSubject) addSubjectOption(defaultSubject, defaultSubject, true);
+      addSubjectOption('', 'All subjects (any)', !defaultSubject);
+      fetch('/database/subjects.json')
+        .then(res => res.json())
+        .then(list => {
+          const seen = new Set(Array.from(subjectSel.options).map(o => String(o.value).trim().toLowerCase()));
+          (Array.isArray(list) ? list : []).forEach(subj => {
+            const name = String((subj && subj.name) || '').trim();
+            if (!name || seen.has(name.toLowerCase())) return;
+            seen.add(name.toLowerCase());
+            addSubjectOption(name, name, false);
+          });
+        })
+        .catch(() => { /* keep the two built-in options */ });
+    }
     if (typeSel && pkgLabel) {
       typeSel.addEventListener('change', () => {
         pkgLabel.textContent = typeSel.value === 'hours' ? '(number of hours)' : '(number of classes)';
@@ -186,7 +299,8 @@ function openSubscribeSetupDialog(defaultPrice): Promise<any> {
       const packageAmount = Math.max(1, Math.floor(Number(pkgInput && pkgInput.value) || 0));
       const priceRaw = Number(priceInput && priceInput.value);
       const price = priceRaw > 0 ? priceRaw : defaultPrice;
-      close({ type, packageAmount, price });
+      const subject = subjectSel ? String(subjectSel.value || '').trim() : String(defaultSubject || '');
+      close({ type, packageAmount, price, subject });
     });
   });
 }
@@ -194,7 +308,9 @@ function openSubscribeSetupDialog(defaultPrice): Promise<any> {
 function renderPayments(sessions, payments) {
   const listDiv = document.getElementById('paymentsList');
   listDiv.innerHTML = '';
-  // Only render cards for payments
+  // Guard: a row that already has a status belongs on its Paid / Partial /
+  // Unpaid page, never on this intake list.
+  payments = (payments || []).filter(isNewPaymentRow);
   // Group payments by session (date, teacher, subject, classroom, timeWindow)
   const sessionMap: { [key: string]: any } = {};
   payments.forEach(payment => {
@@ -221,11 +337,12 @@ function renderPayments(sessions, payments) {
     }
     sessionMap[key].students.push(payment);
   });
-  // Only forms that still contain a row the office has not assigned yet stay
-  // on this page. Paid / Partial / Unpaid rows live on their own pages.
-  const sessionList = Object.values(sessionMap as { [key: string]: any }).filter(session =>
-    session.students.some(isNewPaymentRow)
-  );
+  // Every saved session form with students still waiting for a price is listed
+  // here — no limit — so a form the receptionist created always shows up until
+  // it is priced. Once a row gets Paid / Partial / Unpaid (or is subscribed) it
+  // moves to that page and drops out of this intake list; the Paid / Partial /
+  // Unpaid pages remain filtered views of the same payments.json rows.
+  const sessionList = Object.values(sessionMap as { [key: string]: any });
   if (sessionList.length === 0) {
     const filterType = document.getElementById('filterPaymentsType');
     const filterValue = document.getElementById('filterPaymentsValue');
@@ -234,8 +351,8 @@ function renderPayments(sessions, payments) {
     const filterActive = (filterType && filterType.value && filterValue && filterValue.value) ||
       (startMonthInput && startMonthInput.value) || (endMonthInput && endMonthInput.value);
     listDiv.innerHTML = filterActive
-      ? '<div class="payments-empty-state"><i class="bi bi-funnel"></i><div>No new session forms match your filters.</div></div>'
-      : '<div class="payments-empty-state"><i class="bi bi-check2-circle"></i><div>No new session forms waiting for a price. Everything is on the Paid, Partial or Unpaid page.</div></div>';
+      ? '<div class="payments-empty-state"><i class="bi bi-funnel"></i><div>No session forms with students waiting for a price match your filters.</div></div>'
+      : '<div class="payments-empty-state"><i class="bi bi-check2-circle"></i><div>No students are waiting for a price. Priced rows are on the Paid, Partial and Unpaid pages.</div></div>';
     return;
   }
   // Newest session submissions first, oldest at the bottom. The grouping
@@ -298,11 +415,10 @@ function renderPayments(sessions, payments) {
     } else {
       submittedDate = rec_payments_formatDate(session.date);
     }
-    // Only new rows are listed; the original index is carried along so the
-    // status buttons still edit the right row of session.students.
-    const allRows = (session.students || [])
-      .map((s, idx) => ({ s, idx }))
-      .filter(entry => isNewPaymentRow(entry.s));
+    // Every student on the form is listed, with the original index carried
+    // along so the status buttons still edit the right row of
+    // session.students. Nothing is hidden once a row has been priced.
+    const allRows = (session.students || []).map((s, idx) => ({ s, idx }));
     const studentsCount = allRows.length;
     const timeText = session.timeWindow ? `${session.timeWindow}${durationStr ? ' · ' + durationStr : ''}` : '-';
     card.innerHTML = `
@@ -348,15 +464,10 @@ function renderPayments(sessions, payments) {
             </thead>
             <tbody>
               ${allRows.map(({ s, idx }) => {
-                // Improved subscription match: by studentId first, then by normalized name
-                let sub = null;
-                if (s.studentId) {
-                  sub = rec_payments_subscriptionData.find(sub => sub.studentId && String(sub.studentId) === String(s.studentId));
-                }
-                if (!sub && s.studentName) {
-                  const normName = s.studentName.trim().toLowerCase();
-                  sub = rec_payments_subscriptionData.find(sub => sub.studentFullName && sub.studentFullName.trim().toLowerCase() === normName);
-                }
+                // Only the plan for this card's subject (or an "all subjects"
+                // plan) is shown and consumed here, so an English card never
+                // reports a Math package's usage.
+                const sub = rec_payments_findSubscription(rec_payments_subscriptionData, s.studentName, s.studentId, s.subject || session.subject);
                 // If student has a subscription, always treat as Paid
                 let isPaid = s.status === 'Paid' || !!sub;
                 let subInfo = '';
@@ -401,6 +512,7 @@ function renderPayments(sessions, payments) {
                 <tr data-payment-id=\"${s.id}\" data-idx=\"${idx}\">
                   <td style=\"vertical-align:top;\">
                     ${nameHtml}
+                    <div class=\"mt-1\">${rec_payments_statusBadge(s)}</div>
                     ${subDetails}
                   </td>
                   <td>${s.phone || '-'}</td>
@@ -433,9 +545,15 @@ function renderPayments(sessions, payments) {
     const deleteBtn = card.querySelector('.delete-btn');
     deleteBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      // Only the new, not-yet-priced rows shown on this page are deleted.
-      // Paid / Partial / Unpaid rows belong to their own pages and stay there.
-      const deletedPayments = allRows.map(entry => ({ ...entry.s }));
+      // Only the rows still waiting for a price are deleted. Paid / Partial /
+      // Unpaid rows are real money records and stay on the ledger.
+      const deletedPayments = allRows
+        .filter(entry => isNewPaymentRow(entry.s))
+        .map(entry => ({ ...entry.s }));
+      if (!deletedPayments.length) {
+        alert('This form has no rows waiting for a price, so there is nothing to delete here. Priced rows stay on the Paid, Partial or Unpaid page.');
+        return;
+      }
 
       // Capture the original position of this session in the payments list
       // BEFORE deleting, so the undo restores the card back where it was
@@ -568,20 +686,26 @@ function renderPayments(sessions, payments) {
             // Use the amount actually paid (falling back to the price tag) as
             // the subscription price; only use 'unlimited' when neither is set.
             const subPrice = enteredAmount > 0 ? enteredAmount : (enteredPrice > 0 ? enteredPrice : 'unlimited');
-            // Ask for the plan (classes or hours) and its package size before
-            // subscribing. The current session is counted as the first use, so
-            // usage starts at 1 class (or the session's hours) out of the total.
-            const setup = await openSubscribeSetupDialog(subPrice);
+            // Ask for the subject, the plan (classes or hours) and its package
+            // size before subscribing. The session already saved on this card is
+            // re-read as the first use: a classes plan starts at 1 class, an
+            // hours plan at the hours this session actually took — the same
+            // amount a normal session save consumes.
+            const setup = await openSubscribeSetupDialog(subPrice, session.subject || '');
             if (!setup) return;
             const packageAmount = setup.packageAmount;
             const rowStudent = session.students[idx] || student || {};
-            const sessionHours = hoursFromTimeWindow(session.timeWindow)
-              || (Number(rowStudent.hours) || 1);
-            const firstUse = setup.type === 'hours' ? sessionHours : 1;
-            const newUsage = `${Math.min(firstUse, packageAmount)}/${packageAmount}`;
+            const firstUse = rec_payments_firstUse(rowStudent, session.timeWindow, setup.type, packageAmount);
+            const newUsage = `${firstUse}/${packageAmount}`;
             const newSub = {
               studentFullName: (student && student.studentName) ? student.studentName : '',
               studentId: uniqueId,
+              // The subject chosen in the dialog (blank = all subjects), so the
+              // plan only counts its own subject's sessions.
+              subject: setup.subject || '',
+              // This session is already counted in the starting usage below;
+              // the server records it so re-saving the form can't double count.
+              countedSessionId: (session.students[idx] && session.students[idx].sessionId) || session.sessionId || '',
               priceTag: setup.price,
               packageAmount,
               type: setup.type,
@@ -748,8 +872,8 @@ function renderPayments(sessions, payments) {
                     }
                   ));
                 }
-                // Refresh in place so the complete ledger remains visible and
-                // the row now shows its Paid status.
+                // Refresh the page data: this row now has its Paid status and
+                // leaves the intake list for the Paid page.
                 await loadPayments();
               } catch (err) {
                 alert('Error updating payment: ' + err.message);
@@ -781,8 +905,8 @@ function renderPayments(sessions, payments) {
                   alert('Failed to update payment status.');
                   return;
                 }
-                // Refresh in place so every row stays visible on the complete
-                // Payments ledger, including this newly partial one.
+                // Refresh the page data: this row now has its Partial status
+                // and leaves the intake list for the Partial page.
                 await loadPayments();
               } catch (err) {
                 alert('Error updating payment: ' + err.message);
@@ -815,7 +939,8 @@ function renderPayments(sessions, payments) {
                   alert('Failed to update payment status. ' + errText);
                   return;
                 }
-                // Refresh in place without leaving the complete ledger.
+                // Refresh the page data: this row now has its Unpaid status
+                // and leaves the intake list for the Unpaid page.
                 await loadPayments();
               } catch (err) {
                 alert('Error updating payment: ' + err.message);
@@ -847,11 +972,10 @@ function renderPayments(sessions, payments) {
 async function loadPayments() {
   // Always sync payments with latest students.json before loading payments (optional, skip for local JSON)
   // await fetch('/api/payments/sync-students', { method: 'POST' });
-  const sessions = await rec_payments_fetchJson('/database/teacher-portal/teachers-attendance.json');
+  const sessions = await rec_payments_fetchJsonOptional('/database/teacher-portal/teachers-attendance.json');
   // Fetch payments directly from JSON for local/test
-  const payments = await rec_payments_fetchJson('/database/teacher-portal/payments.json');
-  const studentsDb = await rec_payments_fetchJson('/database/students.json');
-  if (!Array.isArray(payments)) throw new Error('payments.json did not contain a list of payments.');
+  const payments = await rec_payments_fetchJsonOptional('/database/teacher-portal/payments.json');
+  const studentsDb = await rec_payments_fetchJsonOptional('/database/students.json');
   window.studentsDb = studentsDb; // Fix: ensure studentsDb is globally available before renderPayments
   // Patch sessions' students and all payments with latest phone and discount from studentsDb
   sessions.forEach(session => {
@@ -917,7 +1041,11 @@ function getFilteredPayments() {
   const value = filterValue ? filterValue.value : '';
   const startMonth = startMonthInput ? startMonthInput.value : '';
   const endMonth = endMonthInput ? endMonthInput.value : '';
-  let rows = allPayments;
+  // This page is the intake worklist, so it lists only rows still waiting for
+  // a price. As soon as a status button assigns Paid / Partial / Unpaid (or the
+  // student is subscribed) the row moves to that page. Nothing is truncated:
+  // every pending row on every saved form is still listed.
+  let rows = allPayments.filter(isNewPaymentRow);
 
   if (type && value) {
     const selected = value.trim().toLowerCase();
@@ -964,12 +1092,13 @@ function applyPaymentsFilters() {
     const endMonthInput = document.getElementById('endMonthInput');
     const active = (filterType && filterType.value && filterValue && filterValue.value) ||
       (startMonthInput && startMonthInput.value) || (endMonthInput && endMonthInput.value);
-    // Count only the new, not-yet-priced rows this page is responsible for.
-    const newTotal = allPayments.filter(isNewPaymentRow).length;
-    const newMatched = filtered.filter(isNewPaymentRow).length;
+    // Only rows waiting for a price are listed here, so both figures count
+    // those rows (assigned rows live on the Paid / Partial / Unpaid pages).
+    const total = allPayments.filter(isNewPaymentRow).length;
+    const matched = filtered.length;
     summary.textContent = active
-      ? `${newMatched} of ${newTotal} new session payment${newTotal === 1 ? '' : 's'} matched`
-      : `${newTotal} new session payment${newTotal === 1 ? '' : 's'} waiting for a price`;
+      ? `${matched} of ${total} pending session payment${total === 1 ? '' : 's'} matched`
+      : `${total} pending session payment${total === 1 ? '' : 's'} waiting for a price`;
   }
   renderPayments(allSessions, filtered);
 }
@@ -1055,8 +1184,8 @@ function exportPaymentsToExcel() {
 document.addEventListener('DOMContentLoaded', async () => {
   await rec_payments_fetchSubscriptions();
   // Patch: cache sessions and payments for export
-  const sessions = await rec_payments_fetchJson('/database/teacher-portal/teachers-attendance.json');
-  const payments = await rec_payments_fetchJson('/database/teacher-portal/payments.json');
+  const sessions = await rec_payments_fetchJsonOptional('/database/teacher-portal/teachers-attendance.json');
+  const payments = await rec_payments_fetchJsonOptional('/database/teacher-portal/payments.json');
   sessionsCache = sessions;
   // Show all payments for export (same as the admin portal)
   paymentsCache = payments;
@@ -1084,7 +1213,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         applyPaymentsFilters();
         return;
       }
-      // Offer only values that exist among the new, not-yet-priced rows.
+      // Offer every value that still has a row waiting for a price (assigned
+      // rows are on the Paid / Partial / Unpaid pages instead).
       const newPayments = allPayments.filter(isNewPaymentRow);
       let values = [];
       if (filterType.value === 'teacher') values = [...new Set(newPayments.map(p => p.createdBy).filter(Boolean))];
@@ -1123,6 +1253,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       exportPaymentsToExcel();
     });
   }
+});
+
+// Going Back to this page can restore it from the browser's Back/Forward cache
+// without reloading, leaving the subscription usage/type/price it showed when
+// the page was left. Re-read the subscriptions and payments so the figures
+// changed on the Subscription page are the ones shown here.
+window.addEventListener('pageshow', function(event) {
+  if (!event.persisted) return;
+  rec_payments_fetchSubscriptions()
+    .then(function() { return loadPayments(); })
+    .catch(function() { /* keep the last view if a file cannot be read */ });
 });
 
 

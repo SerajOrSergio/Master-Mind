@@ -215,12 +215,30 @@ function rece_renderUnpaidPayments(unpaids) {
   PaymentGroups.attachMonthSections(listDiv, Object.values(sessionMap as { [key: string]: any }), buildCard);
 }
 
+// Deep link from the header bell (?open=1): expand the newest pending card
+// and scroll it into view.
+function rece_unpaid_expandFirstCardFromQuery() {
+  if (new URLSearchParams(location.search).get('open') !== '1') return;
+  const list = document.getElementById('unpaidPaymentsList');
+  const card = list ? (list.querySelector('.payment-card') as HTMLElement) : null;
+  if (!card) return;
+  const group = card.closest('.payments-group') as HTMLElement | null;
+  if (group) group.classList.remove('collapsed');
+  const yearSection = card.closest('.payments-year-section') as HTMLElement | null;
+  if (yearSection) yearSection.classList.remove('collapsed');
+  if (card.classList.contains('collapsed')) {
+    (card.querySelector('.payment-card-header') as HTMLElement | null)?.click();
+  }
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 async function rece_loadUnpaidPayments() {
   const payments = await rec_unpa_rece_fetchJson('/database/teacher-portal/payments.json');
   // The status is the only thing that decides the page; never-assigned rows
   // stay on the Payments intake page until the office clicks Unpaid.
   const unpaids = payments.filter(p => String(p.status || '').trim().toLowerCase() === 'unpaid');
   rece_renderUnpaidPayments(unpaids);
+  rece_unpaid_expandFirstCardFromQuery();
 }
 
 window.addEventListener('DOMContentLoaded', rece_loadUnpaidPayments);

@@ -167,6 +167,50 @@
       "path": "/src/pages/receptionist/past-papers/index.html",
       "enabled": true,
       "order": 21
+    },
+    {
+      "id": "mun",
+      "name": "Mun",
+      "icon": "bi-globe-americas",
+      "path": "/src/pages/receptionist/mun/index.html",
+      "enabled": true,
+      "order": 22
+    },
+    {
+      "id": "mun-payments",
+      "name": "Mun Payments",
+      "icon": "bi-credit-card",
+      "path": "/src/pages/receptionist/mun/mun-payments.html",
+      "enabled": true,
+      "order": 23,
+      "parent": "mun"
+    },
+    {
+      "id": "mun-partial",
+      "name": "Mun Partial",
+      "icon": "bi-cash-coin",
+      "path": "/src/pages/receptionist/mun/mun-partial.html",
+      "enabled": true,
+      "order": 24,
+      "parent": "mun"
+    },
+    {
+      "id": "mun-unpaid",
+      "name": "Mun Unpaid",
+      "icon": "bi-cash",
+      "path": "/src/pages/receptionist/mun/mun-unpaid.html",
+      "enabled": true,
+      "order": 25,
+      "parent": "mun"
+    },
+    {
+      "id": "mun-paid",
+      "name": "Mun Paid",
+      "icon": "bi-cash-stack",
+      "path": "/src/pages/receptionist/mun/mun-paid.html",
+      "enabled": true,
+      "order": 26,
+      "parent": "mun"
     }
   ]
 }

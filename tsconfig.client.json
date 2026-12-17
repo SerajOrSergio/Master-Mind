@@ -19,5 +19,5 @@
       "/database/*": ["./database/*"]
     }
   },
-  "include": ["src/**/*.ts", "assist/pwa-register.ts", "assist/use-hostname.ts", "assist/undo-manager.ts", "assist/sw.ts", "assist/page-boot.ts", "assist/main-content.ts"]
+  "include": ["src/**/*.ts", "assist/pwa-register.ts", "assist/use-hostname.ts", "assist/undo-manager.ts", "assist/sw.ts", "assist/page-boot.ts", "assist/main-content.ts", "assist/notification-manager.ts"]
 }

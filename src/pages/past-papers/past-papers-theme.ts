@@ -388,8 +388,10 @@ export const css = `
     font-size: 0.95rem;
     pointer-events: none;
   }
-  .pp-search .form-control {
-    padding-left: 2.5rem;
+  /* Scoped with #main-content so the shared field padding cannot pull the
+     placeholder back under the magnifier. */
+  #main-content .pp-search .form-control {
+    padding-left: 2.6rem;
     border-radius: 12px;
     background: var(--pp-paper);
     box-shadow: 0 2px 8px rgba(28, 24, 20, 0.04);
@@ -446,6 +448,12 @@ export const css = `
   #pastPapersTableContainer .table th.pp-num { text-align: right; }
   #pastPapersTableContainer .pp-student { font-weight: 650; color: var(--pp-ink); }
   #pastPapersTableContainer .pp-none { color: var(--pp-soft); }
+  #pastPapersTableContainer .pp-currency {
+    color: var(--pp-soft);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
 
   /* cells that open an editor */
   .editable {

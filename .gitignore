@@ -5,3 +5,6 @@ node_modules/
 
 # Self-signed HTTPS certificate (private key) - regenerate per machine
 Server/certs/
+
+# local screenshots and notes
+.freebuff/

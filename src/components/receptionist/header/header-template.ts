@@ -14,10 +14,18 @@ export const pageHtml = `
         <!-- Logo image removed (role is shown in the sidebar menu) -->
       </div>
   
-      <!-- Undo (mobile) -->
-      <button id="undo-btn" class="undo-btn btn btn-outline-secondary btn-sm">
-        Undo
-      </button>
+      <!-- Notifications + Undo (mobile) -->
+      <div class="header-actions d-flex align-items-center">
+        <div class="notification-wrap">
+          <button class="notification-btn" type="button" aria-label="Notifications" title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-badge" hidden>0</span>
+          </button>
+        </div>
+        <button id="undo-btn" class="undo-btn btn btn-outline-secondary btn-sm">
+          Undo
+        </button>
+      </div>
   
     </div>
   </nav>
@@ -29,10 +37,18 @@ export const pageHtml = `
       <!-- Logo image removed (role is shown in the sidebar menu) -->
     </div>
   
-    <!-- Undo (desktop) -->
-    <button id="undo-btn-desktop" class="undo-btn btn btn-outline-secondary btn-sm">
-      Undo
-    </button>
+    <!-- Notifications + Undo (desktop) -->
+    <div class="header-actions d-flex align-items-center">
+      <div class="notification-wrap">
+        <button class="notification-btn" type="button" aria-label="Notifications" title="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="notification-badge" hidden>0</span>
+        </button>
+      </div>
+      <button id="undo-btn-desktop" class="undo-btn btn btn-outline-secondary btn-sm">
+        Undo
+      </button>
+    </div>
   
   </div>
 `;

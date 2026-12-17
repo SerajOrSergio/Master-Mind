@@ -10,7 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const typeSelect = document.getElementById('typeSelect');
   // No expirationInput, use issued date
   const subscriptionForm = document.getElementById('subscriptionForm');
-  const subscriptionsTableBody = document.getElementById('subscriptionsTableBody');
+  const subscriptionsList = document.getElementById('subscriptionsList');
+  const studentFilter = document.getElementById('subscriptionStudentFilter') as HTMLSelectElement;
+  const searchMeta = document.getElementById('subscriptionSearchMeta');
 
   let students = [];
   let subjects = [];
@@ -19,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Set studentsUrl to API endpoint for correct dropdown population
   const studentsUrl = '/api/students';
   const subjectsUrl = '/api/subjects';
-  const subscriptionsUrl = '/database/subscription.json';
+  const subscriptionsUrl = '/api/subscriptions';
 
   // Load students and initialize Choices.js for searchable dropdown
   function loadStudentsDropdown() {
@@ -130,55 +132,281 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
+  // Escape student names and any text echoed back into the markup.
+  function escapeHtmlText(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  // Numeric price of one plan (blank / 'unlimited' counts as 0) for the
+  // summary line in a student's card header.
+  function subscriptionPriceValue(sub) {
+    const raw = String(sub && sub.priceTag != null ? sub.priceTag : '').trim() !== ''
+      ? sub.priceTag : (sub ? sub.amount : null);
+    const value = parseFloat(raw);
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+
+  function studentInitials(name) {
+    return String(name || '').trim().split(/\s+/).slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase()).join('') || '?';
+  }
+
+  function getStudentFilterValue() {
+    return String((studentFilter && studentFilter.value) || '').trim().toLowerCase();
+  }
+
+  function updateSearchMeta(shown, total) {
+    if (!searchMeta) return;
+    if (!total) { searchMeta.textContent = ''; return; }
+    searchMeta.textContent = getStudentFilterValue()
+      ? 'Showing ' + shown + ' of ' + total + ' student' + (total === 1 ? '' : 's')
+      : total + ' student' + (total === 1 ? '' : 's') + ' with subscriptions';
+  }
+
+  // Keep the student dropdown in step with the subscriptions on screen: it
+  // lists every subscribed student once, so clicking it drops down the full
+  // list (type to narrow it) and picking a name shows just that student — the
+  // same Choices.js searchable dropdown used on the Teacher Absence page. The
+  // options are only rebuilt when the student list actually changes, so an
+  // open dropdown never flickers or loses its selection on a re-render.
+  let studentFilterSignature = '';
+  function syncStudentFilterOptions(names) {
+    if (!studentFilter) return;
+    const signature = names.join('|');
+    if (signature === studentFilterSignature) return;
+    studentFilterSignature = signature;
+    const previous = String(studentFilter.value || '');
+    if (studentFilter.choicesInstance) {
+      studentFilter.choicesInstance.destroy();
+      studentFilter.choicesInstance = null;
+    }
+    studentFilter.innerHTML = '';
+    const allOption = document.createElement('option');
+    allOption.value = '';
+    allOption.textContent = 'All students';
+    studentFilter.appendChild(allOption);
+    names.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      studentFilter.appendChild(option);
+    });
+    // Keep the current pick when that student still exists.
+    const nextValue = names.indexOf(previous) !== -1 ? previous : '';
+    studentFilter.value = nextValue;
+    if (window.Choices) {
+      studentFilter.choicesInstance = new Choices(studentFilter, {
+        searchEnabled: true,
+        itemSelectText: '',
+        shouldSort: false,
+        allowHTML: false,
+        placeholder: true,
+        placeholderValue: 'All students'
+      });
+      // Make sure Choices reflects the chosen value (it sometimes keeps the
+      // first real student selected instead of the "All students" placeholder).
+      if (typeof studentFilter.choicesInstance.setChoiceByValue === 'function') {
+        studentFilter.choicesInstance.setChoiceByValue(nextValue);
+      }
+    }
+  }
+
+  // One plan line inside a student's sub-table: subject, price, type, issued,
+  // usage and its own actions. The student name is NOT repeated here — it
+  // lives once in the card header.
+  function planRowHtml(sub, idx) {
+    const issueDate = sub.issueDate || sub.expirationDate || '';
+    const subject = sub.subject || '';
+    // Price shows 'unlimited' until a subject + price is assigned; clicking
+    // it then opens the subject/price editor so it stops being unlimited.
+    const priceCellContent = sub.priceTag === 'unlimited'
+      ? '<span class="price-unlimited text-muted fst-italic">unlimited — click to set subject &amp; price</span>'
+      : sub.priceTag;
+    return `
+      <tr class="${getUsageClass(sub)}" data-idx="${idx}">
+        <td class="editable-subject-cell">${subject ? escapeHtmlText(subject) : '<span class="text-muted fst-italic">All subjects</span>'}</td>
+        <td class="editable-price-cell">${priceCellContent}</td>
+        <td class="editable-type-cell" data-field="type">${sub.type}</td>
+        <td class="editable-issued-cell" data-field="issueDate">${issueDate ? issueDate.slice(0, 10) : ''}</td>
+        <td class="editable" data-field="usage">${sub.usage}</td>
+        <td class="text-end sub-plan-actions">
+          ${isUsageMaxed(sub) ? '<span class="badge bg-danger d-block mb-1"><i class="bi bi-exclamation-triangle-fill"></i> Usage complete — Reset or extend</span>' : ''}
+          <button class="btn btn-danger btn-sm delete-sub-btn" data-idx="${idx}" title="Remove this subject plan"><i class="bi bi-trash"></i> Delete</button>
+          <button class="btn btn-warning btn-sm reset-sub-btn" data-idx="${idx}" title="Reset this plan's usage to 0"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+        </td>
+      </tr>`;
+  }
+
+  // One card per student: the name appears once in the header, then each plan
+  // (subject / price / type / issued / usage) sits in its own sub-table row.
+  function buildStudentCard(group) {
+    const card = document.createElement('div');
+    card.className = 'sub-student-card';
+    const planCount = group.entries.length;
+    const activeCount = group.entries.filter(entry => !isUsageMaxed(entry.sub)).length;
+    const totalPaid = group.entries.reduce((sum, entry) => sum + subscriptionPriceValue(entry.sub), 0);
+    const metaParts = [
+      planCount + ' plan' + (planCount === 1 ? '' : 's'),
+      totalPaid ? totalPaid + ' paid up-front' : 'no price set'
+    ];
+    if (activeCount !== planCount) {
+      metaParts.push(activeCount + ' active');
+    }
+    card.innerHTML = `
+      <div class="sub-student-head">
+        <div class="sub-student-identity">
+          <span class="sub-student-avatar">${escapeHtmlText(studentInitials(group.name))}</span>
+          <div>
+            <div class="sub-student-name editable" data-field="studentFullName" title="Click to rename this student">${escapeHtmlText(group.name)}</div>
+            <div class="sub-student-meta">${escapeHtmlText(metaParts.join(' · '))}</div>
+          </div>
+        </div>
+        <button class="btn btn-success btn-sm add-subject-btn" data-idx="${group.entries[0].idx}" title="Add another subject + price for this student"><i class="bi bi-plus-lg"></i> Add Subject</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm sub-plan-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Price</th>
+              <th>Type</th>
+              <th>Issued</th>
+              <th>Usage</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${group.entries.map(entry => planRowHtml(entry.sub, entry.idx)).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    attachStudentNameEditor(card.querySelector('.sub-student-name'), group.entries[0].idx);
+    card.querySelectorAll('tbody tr').forEach(row => {
+      const idx = Number(row.getAttribute('data-idx'));
+      if (!isNaN(idx)) attachEditableListeners(row, idx);
+    });
+    return card;
+  }
+
+  // Student name in the card header: click to rename, using the same inline
+  // pattern as the other editable cells.
+  function attachStudentNameEditor(cell, idx) {
+    cell.addEventListener('click', function() {
+      if (cell.querySelector('input')) return;
+      const oldValue = String(subscriptions[idx] && subscriptions[idx].studentFullName || '').trim();
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = oldValue;
+      input.className = 'form-control form-control-sm';
+      input.style.minWidth = '160px';
+      cell.textContent = '';
+      cell.appendChild(input);
+      input.focus();
+      input.select();
+
+      let cancelled = false;
+      const save = () => {
+        if (cancelled) { cell.textContent = oldValue; return; }
+        const newValue = input.value.trim();
+        if (!newValue || newValue === oldValue) { cell.textContent = oldValue; return; }
+        // Renaming tells the server the original name so the existing record is
+        // updated instead of creating a duplicate.
+        const subToUpdate = {
+          ...subscriptions[idx],
+          studentFullName: newValue,
+          originalStudentFullName: subscriptions[idx].studentFullName
+        };
+        saveSubscription(subToUpdate);
+      };
+
+      input.addEventListener('blur', save);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') input.blur();
+        if (e.key === 'Escape') {
+          cancelled = true;
+          cell.textContent = oldValue;
+        }
+      });
+    });
+  }
+
   function renderSubscriptions() {
-    subscriptionsTableBody.innerHTML = '';
+    subscriptionsList.innerHTML = '';
     // Group each student's subscriptions together (keeping their original
-    // array index for editing/deleting), so a newly added subject shows up
-    // directly under that student instead of at the far bottom of the table.
+    // array index for editing/deleting), so a student subscribed to several
+    // subjects is shown once instead of repeated on every row.
     const orderedSubs = subscriptions
       .map((sub, idx) => ({ sub, idx }))
       .sort((a, b) => {
         const byName = String(a.sub.studentFullName || '').localeCompare(String(b.sub.studentFullName || ''));
         return byName !== 0 ? byName : a.idx - b.idx;
       });
-    orderedSubs.forEach(({ sub, idx }) => {
-      const issueDate = sub.issueDate || sub.expirationDate || '';
-      const subject = sub.subject || '';
-      // Price shows 'unlimited' until a subject + price is assigned; clicking
-      // it then opens the subject/price editor so it stops being unlimited.
-      const priceCellContent = sub.priceTag === 'unlimited'
-        ? '<span class="price-unlimited text-muted fst-italic">unlimited — click to set subject &amp; price</span>'
-        : sub.priceTag;
-      const tr = document.createElement('tr');
-      tr.className = getUsageClass(sub);
-      tr.innerHTML = `
-        <td class="editable" data-field="studentFullName">${sub.studentFullName}</td>
-        <td class="editable-subject-cell">${subject || '<span class="text-muted fst-italic">All subjects</span>'}</td>
-        <td class="editable-price-cell">${priceCellContent}</td>
-        <td class="editable-type-cell" data-field="type">${sub.type}</td>
-        <td class="editable-issued-cell" data-field="issueDate">${issueDate ? issueDate.slice(0, 10) : ''}</td>
-        <td class="editable" data-field="usage">${sub.usage}</td>
-        <td>
-          ${isUsageMaxed(sub) ? '<span class="badge bg-danger d-block mb-1"><i class="bi bi-exclamation-triangle-fill"></i> Usage complete — Reset or extend</span>' : ''}
-          <button class="btn btn-success btn-sm add-subject-btn" data-idx="${idx}" title="Add another subject + price for this student"><i class="bi bi-plus-lg"></i> Add Subject</button>
-          <button class="btn btn-danger btn-sm delete-sub-btn" data-idx="${idx}"><i class="bi bi-trash"></i> Delete</button>
-          <button class="btn btn-warning btn-sm reset-sub-btn" data-idx="${idx}"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
-        </td>
-      `;
-      attachEditableListeners(tr, idx);
-      subscriptionsTableBody.appendChild(tr);
+    const groups = [];
+    const byStudent: { [key: string]: any } = {};
+    orderedSubs.forEach(entry => {
+      const key = String(entry.sub.studentFullName || '').trim().toLowerCase();
+      if (!byStudent[key]) {
+        byStudent[key] = { name: String(entry.sub.studentFullName || '').trim() || 'Unnamed student', entries: [] };
+        groups.push(byStudent[key]);
+      }
+      byStudent[key].entries.push(entry);
     });
 
+    syncStudentFilterOptions(groups.map(group => group.name));
+    // Reset the filter to "All students" if it points at a student that no
+    // longer exists, so a stale selection can never hide the whole list.
+    const rawSelected = String(studentFilter && studentFilter.value || '').trim();
+    if (rawSelected && !groups.some(group => group.name.toLowerCase() === rawSelected.toLowerCase())) {
+      if (studentFilter) {
+        studentFilter.value = '';
+        if (studentFilter.choicesInstance && typeof studentFilter.choicesInstance.setChoiceByValue === 'function') {
+          studentFilter.choicesInstance.setChoiceByValue('');
+        }
+      }
+    }
+    const selectedStudent = getStudentFilterValue();
+    let visible = selectedStudent
+      ? groups.filter(group => group.name.toLowerCase() === selectedStudent)
+      : groups;
+    // Never end up showing an empty list when subscriptions actually exist:
+    // a stale/odd filter value should fall back to "All students".
+    if (!visible.length && groups.length) {
+      if (studentFilter) {
+        studentFilter.value = '';
+        if (studentFilter.choicesInstance && typeof studentFilter.choicesInstance.setChoiceByValue === 'function') {
+          studentFilter.choicesInstance.setChoiceByValue('');
+        }
+      }
+      visible = groups;
+    }
+    updateSearchMeta(visible.length, groups.length);
+
+    if (!groups.length) {
+      subscriptionsList.innerHTML = '<div class="sub-empty text-muted">No subscriptions yet — save one above and it will show up here.</div>';
+      return;
+    }
+    if (!visible.length) {
+      subscriptionsList.innerHTML = '<div class="sub-empty text-muted">No subscriptions for the selected student.</div>';
+      return;
+    }
+    visible.forEach(group => subscriptionsList.appendChild(buildStudentCard(group)));
+
     // Attach event listeners for delete and reset
-    subscriptionsTableBody.querySelectorAll('.delete-sub-btn').forEach(btn => {
+    subscriptionsList.querySelectorAll('.delete-sub-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         const idx = Number(this.getAttribute('data-idx'));
         const sub = subscriptions[idx];
+        if (!sub) return;
         // Only this row (this subject subscription) is removed — the student's
-        // other subject subscriptions stay untouched.
+        // other subject subscriptions stay untouched. Remove by array position
+        // (not by id, which is missing on legacy rows and would otherwise
+        // wipe out every row that has no id).
         const removedSub = { ...sub };
         const removedIdx = idx;
-        subscriptions = subscriptions.filter(s => String(s.id) !== String(sub.id));
+        subscriptions.splice(idx, 1);
         renderSubscriptions();
         // Update backend to remove this record
         fetch('/api/subscriptions', {
@@ -188,27 +416,33 @@ document.addEventListener('DOMContentLoaded', function() {
         })
           .then(res => res.json())
           .then(data => {
-          // Register an undo action so the deleted subscription can be restored
-          if (window.pushAction && data && data.success) {
-            const undoAction = window.createCustomAction('delete', async () => {
-              await fetch('/api/subscriptions', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...removedSub, _restoreIndex: removedIdx })
+            if (data && Array.isArray(data.subscriptions)) {
+              subscriptions = data.subscriptions;
+              renderSubscriptions();
+            }
+            // Register an undo action so the deleted subscription can be restored
+            if (window.pushAction && data && data.success) {
+              const undoAction = window.createCustomAction('delete', async () => {
+                await fetch('/api/subscriptions', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ ...removedSub, _restoreIndex: removedIdx })
+                });
+                loadSubscriptions();
               });
-              loadSubscriptions();
-            });
-            window.pushAction(undoAction);
-          }
-        });
+              window.pushAction(undoAction);
+            }
+            if (!(data && data.success)) loadSubscriptions();
+          })
+          .catch(() => loadSubscriptions());
       });
     });
-    subscriptionsTableBody.querySelectorAll('.add-subject-btn').forEach(btn => {
+    subscriptionsList.querySelectorAll('.add-subject-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         openAddSubjectEditor(Number(this.getAttribute('data-idx')));
       });
     });
-    subscriptionsTableBody.querySelectorAll('.reset-sub-btn').forEach(btn => {
+    subscriptionsList.querySelectorAll('.reset-sub-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         const idx = Number(this.getAttribute('data-idx'));
         const sub = subscriptions[idx];
@@ -236,14 +470,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Add Subject: opens an inline editor row right beneath the student's row so
+  // Add Subject: opens an inline editor right beneath the student's card so
   // another subject + price subscription can be added for the SAME student
   // without leaving the table. Subjects the student already has are filtered
-  // out of the dropdown so a second row is always a genuinely new subject.
+  // out of the dropdown so a second plan is always a genuinely new subject.
   function openAddSubjectEditor(idx) {
     const parent = subscriptions[idx];
-    // Only one editor row at a time
-    const existingEditor = subscriptionsTableBody.querySelector('.add-subject-editor-row');
+    // Only one editor at a time
+    const existingEditor = subscriptionsList.querySelector('.add-subject-editor-panel');
     if (existingEditor) existingEditor.remove();
     const usedSubjects = new Set(
       subscriptions
@@ -253,10 +487,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let availableSubjects = subjects.filter(sj => !usedSubjects.has(String(sj.name || '').trim().toLowerCase()));
     // If every subject is already assigned, show all so the editor still opens
     if (availableSubjects.length === 0) availableSubjects = subjects;
-    const editorRow = document.createElement('tr');
-    editorRow.className = 'add-subject-editor-row';
-    const editorTd = document.createElement('td');
-    editorTd.colSpan = 7;
+    const editorRow = document.createElement('div');
+    editorRow.className = 'add-subject-editor-panel';
     const wrap = document.createElement('div');
     wrap.className = 'd-flex flex-wrap align-items-end gap-2 py-1 add-subject-editor';
     const mkField = (label, el) => {
@@ -314,17 +546,13 @@ document.addEventListener('DOMContentLoaded', function() {
     wrap.appendChild(mkField('Type:', typeEdit));
     wrap.appendChild(saveBtn);
     wrap.appendChild(cancelBtn);
-    editorTd.appendChild(wrap);
-    editorRow.appendChild(editorTd);
-    // Drop the editor right under the last row that belongs to this student,
-    // so the extra subject stays inside that student's block.
-    const studentRows = Array.from(subscriptionsTableBody.querySelectorAll('tr')).filter(row => {
-      const firstCell = row.querySelector('td');
-      return firstCell && firstCell.textContent.trim() === String(parent.studentFullName || '').trim();
-    });
-    const anchorRow = studentRows[studentRows.length - 1] || subscriptionsTableBody.children[idx] || null;
-    if (anchorRow) anchorRow.insertAdjacentElement('afterend', editorRow);
-    else subscriptionsTableBody.appendChild(editorRow);
+    editorRow.appendChild(wrap);
+    // Drop the editor inside this student's card, under the plan sub-table, so
+    // the extra subject stays inside that student's block.
+    const planRow = subscriptionsList.querySelector('.sub-plan-table tr[data-idx="' + idx + '"]');
+    const studentCard = planRow ? planRow.closest('.sub-student-card') : null;
+    if (studentCard) studentCard.appendChild(editorRow);
+    else subscriptionsList.appendChild(editorRow);
     priceEdit.focus();
     const finish = () => editorRow.remove();
     cancelBtn.addEventListener('click', finish);
@@ -502,10 +730,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const finish = () => {
           if (done) return;
           done = true;
+          if (priceCell.__closeEditor === finish) priceCell.__closeEditor = null;
           priceCell.innerHTML = (sub.priceTag === 'unlimited')
             ? '<span class="price-unlimited text-muted fst-italic">unlimited — click to set subject &amp; price</span>'
             : sub.priceTag;
         };
+        // Clicking anywhere outside this editor collapses it (see the
+        // document mousedown handler near the page init).
+        priceCell.__closeEditor = finish;
         saveBtn.addEventListener('click', () => {
           const priceValue = parseFloat(priceEdit.value);
           const subjectValue = subjectEdit.value;
@@ -517,6 +749,7 @@ document.addEventListener('DOMContentLoaded', function() {
           const subToUpdate = { ...sub, subject: subjectValue, priceTag: priceValue };
           if (subToUpdate.amount === 'unlimited' || subToUpdate.amount === undefined) subToUpdate.amount = priceValue;
           done = true;
+          priceCell.__closeEditor = null;
           saveSubscription(subToUpdate);
         });
         priceEdit.addEventListener('keydown', function(e) {
@@ -721,10 +954,38 @@ document.addEventListener('DOMContentLoaded', function() {
     fetch(subscriptionsUrl)
       .then(res => res.json())
       .then(data => {
-        subscriptions = data;
+        subscriptions = Array.isArray(data) ? data : (data && Array.isArray(data.subscriptions) ? data.subscriptions : []);
         renderSubscriptions();
-      });
+      })
+      .catch(() => { /* keep current list if the refresh fails */ });
   }
+
+  // Clicking off an open inline editor collapses it. Text/date cells already
+  // collapse on blur, but the multi-field price editor (subject + price + Save)
+  // has no single input to blur, so each such editor registers its own close
+  // routine on the cell and this closes the one the click landed outside of.
+  document.addEventListener('mousedown', function(e) {
+    if (!subscriptionsList) return;
+    subscriptionsList.querySelectorAll('.editable-price-cell').forEach(cell => {
+      const close = cell.__closeEditor;
+      if (!close) return;
+      if (cell.contains(e.target as Node)) return;
+      close();
+    });
+  });
+
+  // Pick a student from the searchable dropdown (or "All students") to filter
+  // the cards below.
+  if (studentFilter) {
+    studentFilter.addEventListener('change', renderSubscriptions);
+  }
+
+  // Returning to this page from the browser's Back/Forward cache restores the
+  // old cards without reloading; re-read the saved subscriptions so any edit
+  // made on another page is reflected here too.
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) loadSubscriptions();
+  });
 
   // Initial load
   loadSubscriptions();

@@ -59,23 +59,40 @@ function adm_paid_parsePackageAmount(sub) {
   return fromUsage && fromUsage > 0 ? fromUsage : null;
 }
 
+// Subjects are compared token by token so 'English' and 'English Hl' describe
+// the same subject, while different levels (English Ol / English Hl) never
+// match each other.
+function adm_paid_subjectTokens(value) {
+  return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+}
+function adm_paid_subjectCovers(planSubject, sessionSubject) {
+  const a = adm_paid_subjectTokens(planSubject);
+  const b = adm_paid_subjectTokens(sessionSubject);
+  if (!a.length || !b.length) return false;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  return shorter.every((token, i) => token === longer[i]);
+}
+
 // The subscription that pays for a student's session: a subject-matching
-// subscription first, then an "all subjects" one (no subject set).
+// subscription first, then an "all subjects" one (no subject set). A plan for
+// another subject never pays for — or reports its usage on — this session.
 function adm_paid_findSubscription(subscriptions, studentName, subject) {
   const name = String(studentName || '').trim().toLowerCase();
   if (!name || !Array.isArray(subscriptions)) return null;
   const mine = subscriptions.filter(sub => String(sub.studentFullName || '').trim().toLowerCase() === name);
   if (!mine.length) return null;
   const wanted = String(subject || '').trim().toLowerCase();
-  const subjectMatch = wanted
-    ? mine.find(sub => String(sub.subject || '').trim().toLowerCase() === wanted)
-    : null;
-  if (subjectMatch) return subjectMatch;
+  if (wanted) {
+    const subjectMatch = mine.find(sub => String(sub.subject || '').trim().toLowerCase() === wanted);
+    if (subjectMatch) return subjectMatch;
+    const sameSubject = mine.filter(sub => adm_paid_subjectCovers(sub.subject, subject));
+    if (sameSubject.length === 1) return sameSubject[0];
+  }
   const allSubjects = mine.filter(sub => !String(sub.subject || '').trim());
   const priced = allSubjects.find(sub =>
     adm_paid_parseMoney(sub.priceTag) !== null || adm_paid_parseMoney(sub.amount) !== null
   );
-  return priced || allSubjects[0] || mine[0];
+  return priced || allSubjects[0] || null;
 }
 
 // Length of a session time window (e.g. "16:00 - 17:00 - 18:00") in minutes.
@@ -347,15 +364,32 @@ async function adm_paid_fetchSubscriptions() {
   }
 }
 
+// The paid page owns the paid rows, but a session form is shown as one card:
+// every unpaid/partial student on a form that also has a paid student is
+// merged into the same card, so the cashier can fill in their missing price
+// tag / amount without leaving the page.
+function adm_paid_mergeSessionSiblings(rows) {
+  const keys = new Set(rows.map(adm_paid_sessionKeyFromPayment));
+  const seen = new Set(rows.map(r => String(r.id)));
+  const merged = rows.slice();
+  adm_paid_allPayments.forEach(payment => {
+    if (seen.has(String(payment.id))) return;
+    if (!keys.has(adm_paid_sessionKeyFromPayment(payment))) return;
+    merged.push(payment);
+  });
+  return merged;
+}
+
 async function adm_paid_renderPaidPayments(paids, summarySessions?: any) {
   const listDiv = document.getElementById('paidPaymentsList');
-  if (!paids.length) {
+  const cardRows = adm_paid_mergeSessionSiblings(paids);
+  if (!cardRows.length) {
     listDiv.innerHTML = '<div class="text-muted">No paid payments found.</div>';
     return;
   }
   // Group by session/teacher
   const sessionMap: { [key: string]: any } = {};
-  paids.forEach(payment => {
+  cardRows.forEach(payment => {
     const key = adm_paid_sessionKeyFromPayment(payment);
     if (!sessionMap[key]) {
       sessionMap[key] = {
@@ -481,8 +515,17 @@ async function adm_paid_renderPaidPayments(paids, summarySessions?: any) {
               ${session.students.map((s, rowIdx) => {
                 const row = moneyRows[rowIdx];
                 const sub = row.sub;
+                const statusText = String(s.status || 'Unpaid').trim();
+                const isPending = statusText.toLowerCase() !== 'paid';
+                const statusClass = statusText.toLowerCase() === 'unpaid'
+                  ? 'bg-warning text-dark'
+                  : (statusText.toLowerCase() === 'partial' ? 'bg-info text-dark' : 'bg-secondary');
+                const priceValue = (s.priceTag === undefined || s.priceTag === null || String(s.priceTag).trim() === '')
+                  ? ''
+                  : Number(s.priceTag);
+                const amountValue = Number(s.amount) || 0;
                 return `
-                <tr>
+                <tr data-payment-id="${s.id || ''}">
                   <td>
                     <span style="${(sub && s.status === 'Paid') ? 'color:#198754;font-weight:bold;' : ''};display:inline-block;min-width:70px;text-align:center;">
                       ${s.studentName || '-'}
@@ -496,10 +539,17 @@ async function adm_paid_renderPaidPayments(paids, summarySessions?: any) {
                   <td>${typeof s.hours !== 'undefined' ? adm_paid_formatHoursDecimal(Number(s.hours)) : '-'}</td>
                   <td>${(s.cutRate !== undefined && s.cutRate !== null && s.cutRate !== '') ? s.cutRate + '%' : '-'}</td>
                   <td>${adm_paid_paymentNoteHtml(s, sub)}</td>
-                  <td>${adm_paid_priceTagCellHtml(row, s)}</td>
-                  <td>${s.amount || 0}</td>
+                  <td>${isPending
+                    ? `<input type="number" min="0" class="form-control form-control-sm js-pending-price" value="${priceValue}" style="width:100px;" aria-label="Price tag for ${adm_paid_escapeHtmlText(s.studentName || 'student')}">`
+                    : adm_paid_priceTagCellHtml(row, s)}</td>
+                  <td>${isPending
+                    ? `<input type="number" min="0" class="form-control form-control-sm js-pending-amount" value="${amountValue}" style="width:100px;" aria-label="Amount for ${adm_paid_escapeHtmlText(s.studentName || 'student')}">`
+                    : (s.amount || 0)}</td>
                   <td>${adm_paid_subValueCellHtml(row)}</td>
-                  <td>${s.status || '-'}</td>
+                  <td>${isPending
+                    ? `<span class="badge ${statusClass}">${statusText}</span><br>
+                       <button type="button" class="btn btn-sm btn-success js-pending-save mt-1" data-payment-id="${s.id || ''}">Save</button>`
+                    : (s.status || '-')}</td>
                 </tr>
               `;
               }).join('')}
@@ -528,18 +578,25 @@ async function adm_paid_renderPaidPayments(paids, summarySessions?: any) {
         e.preventDefault();
         e.stopPropagation();
         const teacherName = session.createdBy || session.teacherName || 'this teacher';
-        const ok = window.confirm(`Delete this paid card for ${teacherName} on ${session.date || 'selected date'}? This removes all students in this card.`);
+        const ok = window.confirm(`Delete this paid card for ${teacherName} on ${session.date || 'selected date'}? This removes its paid students; unpaid/partial students stay on their own pages.`);
         if (!ok) return;
         try {
+          // Only the paid rows belong to this page's card; the unpaid/partial
+          // students on the same form stay on their own pages.
+          const deletable = session.students.filter(s => String(s.status || '').trim().toLowerCase() === 'paid');
+          if (!deletable.length) {
+            window.alert('This card has no paid students to delete.');
+            return;
+          }
           // Store the individual student payments for undo (restore each one)
-          const deletedPayments = session.students.map(s => JSON.parse(JSON.stringify(s)));
+          const deletedPayments = deletable.map(s => JSON.parse(JSON.stringify(s)));
 
           // Capture the original position of this session in the payments list
           // BEFORE deleting, so the undo restores the card back where it was.
           const allPayments = await (await fetch('/database/teacher-portal/payments.json')).json();
           const firstPaymentIdx = allPayments.findIndex(p => String(p.id) === String(deletedPayments[0] && deletedPayments[0].id));
 
-          await adm_paid_deleteSessionPayments(session);
+          await adm_paid_deleteSessionPayments({ ...session, students: deletable });
           adm_paid_allPaids = adm_paid_allPaids.filter(p => adm_paid_sessionKeyFromPayment(p) !== adm_paid_sessionKeyFromPayment(session));
 
           // Create undo action for session deletion: re-create each student payment individually
@@ -585,6 +642,50 @@ async function adm_paid_renderPaidPayments(paids, summarySessions?: any) {
         }
       });
     }
+    // Pending (unpaid/partial) students on this form: the cashier fills in the
+    // missing price tag / amount here. Saving with the full amount marks the
+    // row Paid; anything less keeps it Partial so it still counts on the bell.
+    card.querySelectorAll('.js-pending-save').forEach((btn: HTMLElement) => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const rowEl = btn.closest('tr');
+        const paymentId = btn.getAttribute('data-payment-id');
+        const priceInput = rowEl ? (rowEl.querySelector('.js-pending-price') as HTMLInputElement | null) : null;
+        const amountInput = rowEl ? (rowEl.querySelector('.js-pending-amount') as HTMLInputElement | null) : null;
+        if (!paymentId || !priceInput || !amountInput) return;
+        const priceTag = Number(priceInput.value) || 0;
+        const amount = Number(amountInput.value) || 0;
+        const status = priceTag > 0 && amount >= priceTag
+          ? 'Paid'
+          : (amount > 0 ? 'Partial' : 'Unpaid');
+        const oldPayment = session.students.find(s => String(s.id) === String(paymentId));
+        btn.setAttribute('disabled', 'disabled');
+        try {
+          const resp = await fetch(`/api/payments/${encodeURIComponent(paymentId)}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ priceTag, amount, status })
+          });
+          if (!resp.ok) throw new Error('Failed to save this student.');
+          if (oldPayment && window.pushAction && window.createEditAction) {
+            window.pushAction(window.createEditAction(
+              oldPayment,
+              { ...oldPayment, priceTag, amount, status },
+              'payment',
+              '/api/payments',
+              adm_paid_loadPaidPayments
+            ));
+          }
+          await adm_paid_loadPaidPayments();
+          const refresh = (window as any).refreshNotifications;
+          if (typeof refresh === 'function') await refresh();
+        } catch (err) {
+          btn.removeAttribute('disabled');
+          window.alert(err.message || 'Failed to save this student.');
+        }
+      });
+    });
     return card;
   }
   // Month sections: newest on top, year dividers, remembered expand/collapse.
@@ -979,6 +1080,9 @@ async function markAllSessionsCompleted(scopeSessions) {
 }
 
 let adm_paid_allPaids = [];
+// Every payment row (all statuses) for the loaded data, so a session card can
+// pull in the unpaid/partial students that share its session key.
+let adm_paid_allPayments: any[] = [];
 let adm_paid_lastSearch = '';
 let currentFilterState = {
   filterType: '',
@@ -1013,6 +1117,7 @@ async function adm_paid_loadPaidPayments() {
   // the paid rows themselves. A student who has paid shows up here even when
   // someone else on the same form still owes money — that row stays on the
   // Payments, Partial or Unpaid page instead of dragging the paid one with it.
+  adm_paid_allPayments = payments;
   adm_paid_allPaids = payments.filter(p => String(p.status || '').trim().toLowerCase() === 'paid');
   await adm_paid_doSearch();
 }
@@ -1233,3 +1338,14 @@ if (typeof adm_paid_fetchSubscriptions !== 'undefined') { window.fetchSubscripti
 if (typeof adm_paid_renderPaidPayments !== 'undefined') { window.renderPaidPayments = adm_paid_renderPaidPayments; }
 if (typeof adm_paid_doSearch !== 'undefined') { window.doSearch = adm_paid_doSearch; }
 if (typeof adm_paid_loadPaidPayments !== 'undefined') { window.loadPaidPayments = adm_paid_loadPaidPayments; }
+
+// Going Back to this page can restore it from the browser's Back/Forward cache
+// without reloading, leaving the subscription usage/type/price it showed when
+// the page was left. Re-read both so edits saved on the Subscription page are
+// reflected in the cards, the summary and which rows count as Paid.
+window.addEventListener('pageshow', function(event) {
+  if (!event.persisted) return;
+  adm_paid_fetchSubscriptions()
+    .then(function() { return adm_paid_loadPaidPayments(); })
+    .catch(function() { /* keep the last view if a file cannot be read */ });
+});

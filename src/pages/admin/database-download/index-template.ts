@@ -89,6 +89,10 @@ export const pageHtml = `
                       <span class="badge bg-secondary file-size">Loading...</span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                      <span class="file-name"><i class="bi bi-file-earmark-json me-2"></i>mun.json</span>
+                      <span class="badge bg-secondary file-size">Loading...</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
                       <span class="file-name"><i class="bi bi-file-earmark-json me-2"></i>pricing.json</span>
                       <span class="badge bg-secondary file-size">Loading...</span>
                     </li>

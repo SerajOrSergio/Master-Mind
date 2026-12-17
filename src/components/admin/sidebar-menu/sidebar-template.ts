@@ -38,6 +38,15 @@ export const pageHtml = `
           <li>
             <a href="/src/pages/admin/past-papers/index.html" class="nav-link d-flex align-items-center" id="past-papers-link"><i class="bi bi-file-earmark-text me-2 fs-5"></i> <span>Past Papers</span></a>
           </li>
+          <li class="mun-menu-group mun-collapsed">
+            <a href="/src/pages/admin/mun/index.html" class="nav-link d-flex align-items-center" id="mun-link"><i class="bi bi-globe-americas me-2 fs-5"></i> <span>Mun</span><i class="bi bi-chevron-down mun-menu-chevron"></i></a>
+            <ul class="nav flex-column mun-submenu">
+              <li><a href="/src/pages/admin/mun/mun-payments.html" class="nav-link d-flex align-items-center"><span>Mun Payments</span></a></li>
+              <li><a href="/src/pages/admin/mun/mun-partial.html" class="nav-link d-flex align-items-center"><span>Mun Partial</span></a></li>
+              <li><a href="/src/pages/admin/mun/mun-unpaid.html" class="nav-link d-flex align-items-center"><span>Mun Unpaid</span></a></li>
+              <li><a href="/src/pages/admin/mun/mun-paid.html" class="nav-link d-flex align-items-center"><span>Mun Paid</span></a></li>
+            </ul>
+          </li>
           <li>
             <a href="/src/pages/admin/subjects" class="nav-link d-flex align-items-center" id="subjects-link"><i class="bi bi-book me-2 fs-5"></i> <span>Subjects</span></a>
           </li>
@@ -126,6 +135,15 @@ export const pageHtml = `
         </li>
         <li>
           <a href="/src/pages/admin/past-papers/index.html" class="nav-link d-flex align-items-center" id="past-papers-link"><i class="bi bi-file-earmark-text me-2 fs-5"></i> <span>Past Papers</span></a>
+        </li>
+        <li class="mun-menu-group mun-collapsed">
+          <a href="/src/pages/admin/mun/index.html" class="nav-link d-flex align-items-center" id="mun-link"><i class="bi bi-globe-americas me-2 fs-5"></i> <span>Mun</span><i class="bi bi-chevron-down mun-menu-chevron"></i></a>
+          <ul class="nav flex-column mun-submenu">
+            <li><a href="/src/pages/admin/mun/mun-payments.html" class="nav-link d-flex align-items-center"><span>Mun Payments</span></a></li>
+            <li><a href="/src/pages/admin/mun/mun-partial.html" class="nav-link d-flex align-items-center"><span>Mun Partial</span></a></li>
+            <li><a href="/src/pages/admin/mun/mun-unpaid.html" class="nav-link d-flex align-items-center"><span>Mun Unpaid</span></a></li>
+            <li><a href="/src/pages/admin/mun/mun-paid.html" class="nav-link d-flex align-items-center"><span>Mun Paid</span></a></li>
+          </ul>
         </li>
         <li>
           <a href="/src/pages/admin/subjects" class="nav-link d-flex align-items-center" id="subjects-link"><i class="bi bi-book me-2 fs-5"></i> <span>Subjects</span></a>

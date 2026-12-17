@@ -54,6 +54,16 @@ let adm_sess_subscriptionData = [];
 // Students can hold several subscriptions — one per subject. This picks the one
 // matching the session's chosen subject (case-insensitive). Subscriptions with
 // no subject (legacy/one-off rows from the payments page) act as fallbacks.
+function adm_sess_subjectTokens(value) {
+  return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+}
+function adm_sess_subjectCovers(planSubject, sessionSubject) {
+  const a = adm_sess_subjectTokens(planSubject);
+  const b = adm_sess_subjectTokens(sessionSubject);
+  if (!a.length || !b.length) return false;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  return shorter.every((token, i) => token === longer[i]);
+}
 function adm_sess_findSubjectSubscription(studentName, sessionSubject) {
   const nameNorm = String(studentName || '').trim().toLowerCase();
   const subjNorm = String(sessionSubject || '').trim().toLowerCase();
@@ -62,6 +72,10 @@ function adm_sess_findSubjectSubscription(studentName, sessionSubject) {
   if (subjNorm) {
     const exact = matches.find(s => String(s.subject || '').trim().toLowerCase() === subjNorm);
     if (exact) return exact;
+    // 'English' and 'English Hl' describe the same subject, but only a single
+    // unambiguous plan may absorb the differently written subject name.
+    const sameSubject = matches.filter(s => adm_sess_subjectCovers(s.subject, sessionSubject));
+    if (sameSubject.length === 1) return sameSubject[0];
   }
   return matches.find(s => !String(s.subject || '').trim()) || null;
 }
@@ -1429,4 +1443,13 @@ function adm_sess_loadSubscriptionsAndMapToStudents() {
   // co-loaded scripts and inline HTML handlers — same lookup as before)
   if (typeof adm_sess_findSubjectSubscription !== 'undefined') { window.findSubjectSubscription = adm_sess_findSubjectSubscription; }
   if (typeof adm_sess_loadSubscriptionsAndMapToStudents !== 'undefined') { window.loadSubscriptionsAndMapToStudents = adm_sess_loadSubscriptionsAndMapToStudents; }
+
+  // Going Back to this page can restore it from the browser's Back/Forward
+  // cache without reloading, which would keep the subscription badges showing
+  // the usage/type/price they had when the page was left. Re-read the saved
+  // subscriptions whenever that happens, so a change made on the Subscription
+  // page is what the student cards show here.
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) adm_sess_loadSubscriptionsAndMapToStudents();
+  });
 })();

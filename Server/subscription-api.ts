@@ -76,6 +76,12 @@ router.post('/api/subscriptions', (req, res) => {
     const lookupName = sub.originalStudentFullName || sub.studentFullName;
     const cleanSub = { ...sub };
     delete cleanSub.originalStudentFullName;
+    // The payments page "Subscribed" button creates a plan that already counts
+    // the session it was clicked on. Remember which session that was so the
+    // next save of that same session form does not consume a second class or
+    // hour from the package.
+    const countedSessionId = cleanSub.countedSessionId;
+    delete cleanSub.countedSessionId;
     // Every record gets a unique id so per-row delete and undo work cleanly,
     // even for legacy records created before subjects were introduced.
     if (!cleanSub.id) {
@@ -145,6 +151,20 @@ router.post('/api/subscriptions', (req, res) => {
       console.error('[SUBSCRIPTIONS] Usage reset re-arm failed (subscription already saved):', resetErr);
     }
     writeJson(subscriptionFile, subscriptions);
+    // Mark the session that the new plan started counting as already used.
+    try {
+      if (countedSessionId && cleanSub.studentFullName) {
+        const usageLogPath = path.join(dbDir(), 'subscription-usage-log.json');
+        const usageLog = fs.existsSync(usageLogPath) ? readJson(usageLogPath, []) : [];
+        const usageKey = `${countedSessionId}__${cleanSub.studentFullName}__${cleanSub.subject || ''}`;
+        if (!usageLog.includes(usageKey)) {
+          usageLog.push(usageKey);
+          writeJson(usageLogPath, usageLog);
+        }
+      }
+    } catch (countErr) {
+      console.error('[SUBSCRIPTIONS] Could not stamp the counted session (subscription already saved):', countErr);
+    }
     // Subscribed students count as Paid on the payment pages; re-derive now so
     // the Paid / Partial / Unpaid pages agree the moment the form is saved.
     syncPaymentsWithStudents();

@@ -214,6 +214,23 @@ function admi_renderUnpaidPayments(unpaids) {
 }
 
 
+// Deep link from the header bell (?open=1): expand the newest pending card
+// and scroll it into view.
+function admi_unpaid_expandFirstCardFromQuery() {
+  if (new URLSearchParams(location.search).get('open') !== '1') return;
+  const list = document.getElementById('unpaidPaymentsList');
+  const card = list ? (list.querySelector('.payment-card') as HTMLElement) : null;
+  if (!card) return;
+  const group = card.closest('.payments-group') as HTMLElement | null;
+  if (group) group.classList.remove('collapsed');
+  const yearSection = card.closest('.payments-year-section') as HTMLElement | null;
+  if (yearSection) yearSection.classList.remove('collapsed');
+  if (card.classList.contains('collapsed')) {
+    (card.querySelector('.payment-card-header') as HTMLElement | null)?.click();
+  }
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 async function admi_loadUnpaidPayments() {
   // Load both payments and students
   const [payments, students] = await Promise.all([
@@ -234,6 +251,7 @@ async function admi_loadUnpaidPayments() {
   // stay on the Payments intake page until the office clicks Unpaid.
   const unpaids = payments.filter(p => String(p.status || '').trim().toLowerCase() === 'unpaid');
   admi_renderUnpaidPayments(unpaids);
+  admi_unpaid_expandFirstCardFromQuery();
 }
 
 window.addEventListener('DOMContentLoaded', admi_loadUnpaidPayments);

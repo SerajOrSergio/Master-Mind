@@ -67,6 +67,9 @@ fetch('/api/receptionist-page-access')
     // without manual scrolling.
     setTimeout(() => {
       setActiveSidebarLink();
+    // The Mun group is a tree: when one of its payment pages is open, unfold
+    // the group and keep the parent row highlighted, like the admin sidebar.
+    syncSidebarGroupsWithActivePage();
       scrollActiveLinkIntoView();
     }, 50);
 
@@ -158,27 +161,95 @@ function rec_sidebarloader_loadDarkMode() {
   }
 }
 
-// Build sidebar links dynamically from page access configuration
+// Build sidebar links dynamically from page access configuration.
+// A page entry with a `parent` id is rendered inside that parent's tree
+// (rail + bullet dots + chevron), so Mun Payments / Partial / Unpaid / Paid
+// sit underneath the Mun row in both the desktop sidebar and mobile menu.
 function buildSidebarLinks(pages) {
   const enabledPages = pages.filter(page => page.enabled);
   // Sort pages by order field
   const sortedPages = enabledPages.sort((a, b) => (a.order || 0) - (b.order || 0));
+  const rootPages = sortedPages.filter(page => !page.parent);
+  const childrenOf = (id) => sortedPages.filter(page => page.parent === id);
   const sidebarLinksContainers = document.querySelectorAll('.sidebar-links');
+
+  const buildLink = (page, isChild) => {
+    const a = document.createElement('a');
+    a.href = page.path;
+    a.className = 'nav-link d-flex align-items-center';
+    a.innerHTML = isChild
+      ? `<span>${page.name}</span>`
+      : `<i class="bi ${page.icon} me-2 fs-5"></i> <span>${page.name}</span>`;
+    return a;
+  };
   
   sidebarLinksContainers.forEach(container => {
     container.innerHTML = ''; // Clear existing links
     
-    sortedPages.forEach(page => {
+    rootPages.forEach(page => {
       const li = document.createElement('li');
       li.className = 'nav-item mb-2';
-      
-      const a = document.createElement('a');
-      a.href = page.path;
-      a.className = 'nav-link d-flex align-items-center';
-      a.innerHTML = `<i class="bi ${page.icon} me-2 fs-5"></i> ${page.name}`;
-      
-      li.appendChild(a);
+      const kids = childrenOf(page.id);
+
+      if (!kids.length) {
+        li.appendChild(buildLink(page, false));
+        container.appendChild(li);
+        return;
+      }
+
+      // Parent row with an expand/collapse chevron and its child pages below.
+      li.className = 'nav-item mb-2 mun-menu-group mun-collapsed';
+      const parentLink = buildLink(page, false);
+      const chevron = document.createElement('i');
+      chevron.className = 'bi bi-chevron-down mun-menu-chevron';
+      parentLink.appendChild(chevron);
+      li.appendChild(parentLink);
+
+      const submenu = document.createElement('ul');
+      submenu.className = 'nav flex-column mun-submenu';
+      kids.forEach(child => {
+        const childLi = document.createElement('li');
+        childLi.appendChild(buildLink(child, true));
+        submenu.appendChild(childLi);
+      });
+      li.appendChild(submenu);
       container.appendChild(li);
     });
+  });
+
+  setupSidebarGroups();
+}
+
+// Chevron expand/collapse, remembered between pages.
+function setupSidebarGroups() {
+  const COLLAPSED_KEY = 'receptionistMunMenuCollapsedV2';
+  document.querySelectorAll('.sidebar .mun-menu-group').forEach(group => {
+    const chevron = group.querySelector('.mun-menu-chevron');
+    if (!chevron) return;
+    // Login/default state: the Mun tree starts collapsed so the payment
+    // pages are not always pushed into the menu.
+    let stored: string | null = null;
+    try { stored = localStorage.getItem(COLLAPSED_KEY); } catch (e) { stored = null; }
+    const collapsed = stored === null ? true : stored === '1';
+    group.classList.toggle('mun-collapsed', collapsed);
+    chevron.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const nowCollapsed = group.classList.toggle('mun-collapsed');
+      try { localStorage.setItem(COLLAPSED_KEY, nowCollapsed ? '1' : '0'); } catch (e) { /* private mode */ }
+    });
+  });
+}
+
+// Open the group containing the current page and highlight its parent row.
+function syncSidebarGroupsWithActivePage() {
+  document.querySelectorAll('.sidebar .mun-menu-group').forEach(group => {
+    const activeChild = group.querySelector('.mun-submenu .nav-link.active');
+    if (!activeChild) return;
+    // Only a child payment page unfolds the tree; the Mun registration page
+    // keeps it folded until the chevron is clicked.
+    group.classList.remove('mun-collapsed');
+    const parent = group.querySelector('.nav-link');
+    if (parent) parent.classList.add('active');
   });
 }

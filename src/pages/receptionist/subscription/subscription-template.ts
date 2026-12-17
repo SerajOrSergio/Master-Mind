@@ -67,23 +67,17 @@ export const pageHtml = `
           </div>
         </form>
         <h3 class="text-center">Subscriptions</h3>
-        <div class="table-responsive">
-          <table id="subscriptionsTable" class="table table-hover mt-3 align-middle">
-            <thead class="table-light">
-              <tr>
-                <th>Student</th>
-                <th>Subject</th>
-                <th>Price</th>
-                <th>Type</th>
-                <th>Issued</th>
-                <th>Usage</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="subscriptionsTableBody">
-              <!-- Subscriptions will be populated here -->
-            </tbody>
-          </table>
+        <div class="sub-toolbar">
+          <div class="sub-filter">
+            <label for="subscriptionStudentFilter" class="form-label mb-1">Student</label>
+            <select id="subscriptionStudentFilter" class="form-select">
+              <option value="">All students</option>
+            </select>
+          </div>
+          <div id="subscriptionSearchMeta" class="sub-search-meta"></div>
+        </div>
+        <div id="subscriptionsList" class="subscriptions-list">
+          <!-- One card per student, each with its own subject plans -->
         </div>
       </div>
       <script src="/bootstrap-5.0.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -91,7 +85,7 @@ export const pageHtml = `
       <script src="/src/components/receptionist/sidebar-menu/sidebar-loader.js"></script>
       <script src="/src/components/admin/2.0-design/2.0design.js"></script>
       <script type="module" src="/assist/page-boot.js" data-header="/src/components/receptionist/header/header.html" data-container="receptionist-header-container" data-undo-module="/assist/undo-manager.js"></script>
-      <script src="subscription.js?v=2"></script>
+      <script src="subscription.js?v=5"></script>
       <script src="/assist/main-content.js" defer></script>
     <script src="/assist/pwa-register.js" defer></script>
     <script src="/assist/use-hostname.js" defer></script>

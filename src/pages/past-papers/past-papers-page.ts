@@ -25,6 +25,7 @@ interface PastPaperEntry {
   emailAddress?: string;
   curriculum?: string;
   gradeLevel?: string;
+  currency?: string;
   price?: number | null;
   amountDue?: number | null;
   paidAmount?: number | null;
@@ -251,6 +252,7 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
       emailAddress: (input('emailAddress')?.value || '').trim(),
       curriculum: (input('curriculum')?.value || '').trim(),
       gradeLevel: selectedGrade,
+      currency: (input('currency')?.value || '').trim(),
       price: numOrNull(input('price')?.value),
       amountDue: numOrNull(input('amountDue')?.value),
       paidAmount: numOrNull(input('paidAmount')?.value)
@@ -316,6 +318,7 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
       entry.emailAddress,
       entry.curriculum,
       entry.gradeLevel,
+      entry.currency,
       money(entry.price),
       money(entry.amountDue),
       money(entry.paidAmount),
@@ -342,7 +345,7 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
     table.className = 'table table-bordered align-middle';
     table.innerHTML = `<thead><tr>
       <th>#</th><th>Student Name</th><th>Phone Number</th><th>Email</th><th>Curriculum</th><th>Grade</th>
-      <th class="pp-num">Price</th><th class="pp-num">Amount Due</th><th class="pp-num">Paid</th><th>Past Paper Files</th><th>Actions</th>
+      <th>Currency</th><th class="pp-num">Price</th><th class="pp-num">Amount Due</th><th class="pp-num">Paid</th><th>Past Paper Files</th><th>Actions</th>
     </tr></thead><tbody></tbody>`;
     entries.forEach((m, i) => {
       const tr = document.createElement('tr');
@@ -351,8 +354,11 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
       const fileCell = files.length
         ? `<span class="pp-file-badge"><i class="bi bi-paperclip"></i>${files.length} file${files.length === 1 ? '' : 's'}</span>`
         : '<span class="pp-file-empty"><i class="bi bi-plus-lg"></i>Add files</span>';
+      const currencyLabel = escapeHtml(m.currency || '');
       const moneyCell = (value: number | null | undefined) =>
-        money(value) || '<span class="pp-none">—</span>';
+        money(value)
+          ? `${money(value)}${currencyLabel ? ` <span class="pp-currency">${currencyLabel}</span>` : ''}`
+          : '<span class="pp-none">—</span>';
       tr.innerHTML = `
         <td>${i + 1}</td>
         <td class="editable pp-student" data-field="studentName" data-id="${m.id}" data-value="${escapeHtml(m.studentName)}">${escapeHtml(m.studentName)}</td>
@@ -360,6 +366,7 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
         <td class="editable" data-field="emailAddress" data-id="${m.id}" data-value="${escapeHtml(m.emailAddress)}">${escapeHtml(m.emailAddress) || '<span class="pp-none">—</span>'}</td>
         <td class="editable" data-field="curriculum" data-id="${m.id}" data-value="${escapeHtml(m.curriculum)}">${escapeHtml(m.curriculum)}</td>
         <td class="editable" data-field="gradeLevel" data-id="${m.id}">${escapeHtml(m.gradeLevel) || '<span class="pp-none">—</span>'}</td>
+        <td class="editable" data-field="currency" data-id="${m.id}" data-value="${escapeHtml(m.currency)}" title="Click to change the currency">${currencyLabel || '<span class="pp-none">—</span>'}</td>
         <td class="editable money" data-field="price" data-id="${m.id}" data-value="${money(m.price)}">${moneyCell(m.price)}</td>
         <td class="editable money" data-field="amountDue" data-id="${m.id}" data-value="${money(m.amountDue)}">${moneyCell(m.amountDue)}</td>
         <td class="editable money" data-field="paidAmount" data-id="${m.id}" data-value="${money(m.paidAmount)}">${moneyCell(m.paidAmount)}</td>
@@ -381,6 +388,7 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
         const id = cell.dataset.id;
         if (field === 'files') { openFilesPopup(cell, id); return; }
         if (field === 'gradeLevel') { openGradeEditor(cell, id); return; }
+        if (field === 'currency') { openCurrencyEditor(cell, id); return; }
         openFieldEditor(cell, id, field);
       });
     });
@@ -495,6 +503,84 @@ export function setupPastPapersPage(options: PastPapersPageOptions): void {
       }
     };
     setTimeout(() => document.addEventListener('mousedown', closeOnOutside), 0);
+  }
+
+  // Currency cell editor — pick the currency the price is quoted in.
+  const CURRENCIES: Array<{ code: string; label: string }> = [
+    { code: 'LYD', label: 'LYD — Libyan dinar' },
+    { code: 'EUR', label: 'EUR — Euro' },
+    { code: 'USD', label: 'USD — US dollar' }
+  ];
+
+  async function openCurrencyEditor(cell: HTMLElement, id: string) {
+    cell.dataset.editing = '1';
+    const oldValue = (cell.dataset.value ?? cell.textContent).trim();
+    const select = document.createElement('select');
+    select.className = 'form-select form-select-sm';
+    select.style.minWidth = '110px';
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = '—';
+    select.appendChild(none);
+    CURRENCIES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.code;
+      opt.textContent = c.label;
+      if (c.code === oldValue) opt.selected = true;
+      select.appendChild(opt);
+    });
+    // Keep a currency already in the data selectable even if it is not listed
+    if (oldValue && !CURRENCIES.some(c => c.code === oldValue)) {
+      const opt = document.createElement('option');
+      opt.value = oldValue;
+      opt.textContent = oldValue;
+      opt.selected = true;
+      select.appendChild(opt);
+    }
+    cell.textContent = '';
+    cell.appendChild(select);
+    select.focus();
+    let finished = false;
+    const finish = async (save: boolean) => {
+      if (finished) return;
+      finished = true;
+      delete cell.dataset.editing;
+      const newValue = select.value.trim();
+      if (!save || newValue === oldValue) {
+        loadEntries();
+        return;
+      }
+      const oldRes = await fetch(`${API}/${id}`);
+      const oldEntry = oldRes.ok ? await oldRes.json() : null;
+      const res = await fetch(`${API}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currency: newValue })
+      });
+      if (!res.ok) {
+        alert('Failed to update.');
+        loadEntries();
+        return;
+      }
+      const saved = await res.json().catch(() => null);
+      // The running server may still be an older build that ignores this
+      // field — say so instead of silently reverting the cell.
+      if (!saved || saved.currency !== newValue) {
+        alert('The currency was not saved. Restart the server (npm start) so the updated past papers API is loaded.');
+        loadEntries();
+        return;
+      }
+      if (oldEntry) {
+        pushAction(createEditAction(oldEntry, { ...oldEntry, currency: newValue }, 'past-paper', API, async () => { loadEntries(); }));
+      }
+      loadEntries();
+    };
+    select.addEventListener('blur', () => { finish(true); });
+    select.addEventListener('change', () => { select.blur(); });
+    select.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter') select.blur();
+      if (ev.key === 'Escape') finish(false);
+    });
   }
 
   // Files popup: download / remove existing papers, add new ones

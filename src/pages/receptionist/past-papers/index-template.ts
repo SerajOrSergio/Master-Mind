@@ -103,6 +103,14 @@ export const pageHtml = `
                 <input type="number" id="price" class="form-control" placeholder="0.00" min="0" step="0.01">
               </div>
               <div class="col-6 col-md-4 col-xl-2">
+                <label class="form-label" for="currency">Currency</label>
+                <select id="currency" class="form-select">
+                  <option value="LYD" selected>LYD — Libyan dinar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — US dollar</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
                 <label class="form-label" for="amountDue">Amount due</label>
                 <input type="number" id="amountDue" class="form-control" placeholder="0.00" min="0" step="0.01">
               </div>
@@ -110,7 +118,7 @@ export const pageHtml = `
                 <label class="form-label" for="paidAmount">Paid</label>
                 <input type="number" id="paidAmount" class="form-control" placeholder="0.00" min="0" step="0.01">
               </div>
-              <div class="col-12 col-xl-6">
+              <div class="col-12 col-xl-4">
                 <label class="form-label" for="paperFiles">Past paper files</label>
                 <input type="file" id="paperFiles" class="form-control pp-file-input" multiple>
                 <div class="pp-help">PDF, images or documents — max 50 MB each.</div>

@@ -6,7 +6,7 @@
    - API calls are NEVER cached
    ============================================================ */
 
-const CACHE = 'mastermind-v10';
+const CACHE = 'mastermind-v11';
 
 const PRECACHE = [
   '/assist/manifest.json',

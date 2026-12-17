@@ -222,32 +222,54 @@ router.post('/save-session-attendance', (req, res) => {
 
   // Students can hold SEVERAL subscriptions — one per subject. Functions
   // below pick the subscription that matches the session's subject
-  // (case-insensitive). A subscription with no subject (legacy/one-off rows
-  // created by the payments page) act as catch-all fallbacks, so old records
-  // keep counting like before.
+  // (case-insensitive). A subscription with NO subject covers all subjects
+  // (the "All subjects (any)" choice on the subscriptions page), so it is the
+  // fallback for every subject. A subject plan only ever counts sessions of
+  // its own subject — an English package must not lose classes to a Math
+  // session.
+  function subjectNorm(value) {
+    return String(value || '').trim().toLowerCase();
+  }
+  function subjectTokens(value) {
+    return subjectNorm(value).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+  }
+  // 'English' and 'English Hl' describe the same subject at different levels
+  // of detail, so a plan written either way still covers the session. Two
+  // different levels (English Ol / English Hl) never match each other.
+  function subjectCoversPlan(planSubject, sessionSubject) {
+    const a = subjectTokens(planSubject);
+    const b = subjectTokens(sessionSubject);
+    if (!a.length || !b.length) return false;
+    const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+    return shorter.every((token, i) => token === longer[i]);
+  }
   function findSubscriptionIdx(list, studentName, sessionSubject) {
     const nameNorm = String(studentName || '').trim().toLowerCase();
-    const subjNorm = String(sessionSubject || '').trim().toLowerCase();
+    const subjNorm = subjectNorm(sessionSubject);
     const matches = [];
     list.forEach((s, i) => {
       if (String(s.studentFullName || '').trim().toLowerCase() === nameNorm) matches.push(i);
     });
     if (!matches.length) return -1;
     if (subjNorm) {
-      const exact = matches.find(i => String(list[i].subject || '').trim().toLowerCase() === subjNorm);
+      const exact = matches.find(i => subjectNorm(list[i].subject) === subjNorm);
       if (exact !== undefined) return exact;
+      // Only a single unambiguous plan may absorb the differently written
+      // subject; with two plans of that subject the session simply doesn't
+      // consume either one.
+      const sameSubject = matches.filter(i => subjectCoversPlan(list[i].subject, sessionSubject));
+      if (sameSubject.length === 1) return sameSubject[0];
     }
     const legacy = matches.find(i => !String(list[i].subject || '').trim());
     if (legacy !== undefined) return legacy;
-    // A student holding a SINGLE plan counts that plan for every subject: the
-    // subject on a subscription only routes between several plans. Without
-    // this an English-only plan never counted an Arabic/Biology session and
-    // the usage silently stayed at 0 after the form was saved.
-    if (matches.length === 1) return matches[0];
     return -1;
   }
 
-  // Save to session-form.json (deduplicate by teacher/date/subject/classroom/type/grade)
+  // Save to session-form.json (deduplicate by teacher/date/subject/classroom/type/time).
+  // Grade and school are DETAILS of the class, not part of its identity: when
+  // the office corrects the grade or school of a form it already saved, the
+  // same session is updated instead of a second session being created that
+  // would have no payment rows of its own.
   const sessions = readJson(SESSION_FORM_PATH);
   // Find existing session
   const matchIdx = sessions.findIndex(sess =>
@@ -256,8 +278,6 @@ router.post('/save-session-attendance', (req, res) => {
     sess.subject === subject &&
     sess.classroom === classroom &&
     sess.type === type &&
-    sess.grade === grade &&
-    sess.schoolName === schoolName &&
     sess.timeWindow === timeWindow
   );
   // Prepare new students array
@@ -301,6 +321,14 @@ router.post('/save-session-attendance', (req, res) => {
         existing.students.push(ns);
       }
     });
+    // A corrected grade/school (or subject/classroom label) is the current
+    // truth for this class, so carry it onto the existing session.
+    existing.grade = grade;
+    existing.schoolName = schoolName;
+    existing.subject = subject;
+    existing.classroom = classroom;
+    existing.timeWindow = timeWindow;
+    existing.type = type;
     existing.submittedAt = nowIso;
     sessionId = existing.id;
     sessionObj = existing;
@@ -352,8 +380,12 @@ router.post('/save-session-attendance', (req, res) => {
         : (found && typeof found.discount !== 'undefined' && found.discount !== '')
           ? found.discount
           : '';
-      // Check if student has an active subscription
-      const subscription = subscriptions.find(sub => sub.studentFullName === s.name);
+      // Check if student has an active subscription FOR THIS SESSION'S SUBJECT.
+      // A plan bought for English must never pay for (or carry its price onto)
+      // a Math session — findSubscriptionIdx picks the matching subject, or an
+      // "all subjects" plan, only.
+      const subIdx = findSubscriptionIdx(subscriptions, s.name, subject);
+      const subscription = subIdx !== -1 ? subscriptions[subIdx] : null;
       const hasSubscription = !!subscription;
       // Subscribed students have already paid through their subscription, so
       // carry the subscription's price/amount onto the payment automatically
@@ -364,15 +396,26 @@ router.post('/save-session-attendance', (req, res) => {
       // class 700' or 'still owes us 700') — carried onto the payment so the
       // payments page can mention the subscription update.
       const subStatement = hasSubscription ? (priceStatement(subscription.priceTag) || priceStatement(subscription.amount)) : '';
-      // Find existing payment for this student/session
-      const paymentIdx = payments.findIndex(p =>
-        p.studentId === studentId &&
-        p.date === date &&
-        p.createdBy === teacherName &&
-        p.subject === subject &&
-        p.classroom === classroom &&
-        p.timeWindow === timeWindow
+      // Find this session's own payment row for this student first, then fall
+      // back to a legacy row saved without a sessionId. Matching by sessionId
+      // means a form always keeps its rows however many times it is re-saved,
+      // so a saved session form can never end up with no payment row (and thus
+      // vanish from the Payments page).
+      let paymentIdx = payments.findIndex(p =>
+        p.sessionId === sessionId &&
+        (p.studentId === studentId || p.studentName === s.name)
       );
+      if (paymentIdx === -1) {
+        paymentIdx = payments.findIndex(p =>
+          !p.sessionId &&
+          p.studentId === studentId &&
+          p.date === date &&
+          p.createdBy === teacherName &&
+          p.subject === subject &&
+          p.classroom === classroom &&
+          p.timeWindow === timeWindow
+        );
+      }
       if (paymentIdx === -1) {
         payments.push({
           id: generateId('pay'),

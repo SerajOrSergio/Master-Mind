@@ -8959,19 +8959,59 @@
     "submittedAt": "2026-11-05T15:37:33.531Z"
   },
   {
-    "id": "session_9goyr12r",
-    "teacherName": "Mariam Abushiha",
+    "id": "session_63a0uu0u",
+    "teacherName": "Ahmouda Masoud",
     "date": "2026-11-07",
-    "schoolName": "sdfdsfdsf",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Economics Hl",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ayar Dauki",
+        "studentId": 173,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-07T16:08:59.386Z"
+  },
+  {
+    "id": "session_ht3m4u3w",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-07",
+    "schoolName": "ism",
     "grade": "G7",
-    "timeWindow": "13:00 - 14:00 - 15:00",
-    "subject": "Biology Ol",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
     "classroom": "classroom 4",
     "type": "Group",
     "students": [
       {
-        "name": "Abdelallah Ben Zahra",
-        "studentId": 101,
+        "name": "Ows Abdelatty G7",
+        "studentId": 163,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -8983,8 +9023,48 @@
         "amount": 0
       },
       {
-        "name": "Abdelaziz Kareem",
-        "studentId": 135,
+        "name": "Mohra Abdelsalam G7",
+        "studentId": 162,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-07T16:10:03.717Z"
+  },
+  {
+    "id": "session_gooetnfr",
+    "teacherName": "Mariam Abushiha",
+    "date": "2026-11-07",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math Ol",
+    "classroom": "classroom 1",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      },
+      {
+        "name": "Haroun Shibani",
+        "studentId": 19,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -8996,8 +9076,8 @@
         "amount": 0
       },
       {
-        "name": "Abdelhafiz",
-        "studentId": 57,
+        "name": "yassen abuammer",
+        "studentId": 147,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9009,8 +9089,8 @@
         "amount": 0
       },
       {
-        "name": "Abdelkader Eleerfaly",
-        "studentId": 70,
+        "name": "Abduallah G11",
+        "studentId": 174,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9018,12 +9098,133 @@
         "absent": false,
         "note": "",
         "discount": "",
-        "priceTag": 500,
-        "amount": 500
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-07T17:59:54.778Z"
+  },
+  {
+    "id": "session_6zlkjckf",
+    "teacherName": "Sajida Hatush",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G2",
+    "timeWindow": "11:00 - 12:00",
+    "subject": "History Ol",
+    "classroom": "classroom 2",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Abdulrahman",
+        "studentId": 9,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
       },
       {
-        "name": "Abdelraheem Khalifa",
-        "studentId": 76,
+        "name": "Abdulrahman Dkhil",
+        "studentId": 1,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-08T14:27:20.235Z"
+  },
+  {
+    "id": "session_bxbeoc4w",
+    "teacherName": "Rahaf Bensaleh",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "14:00 - 15:00",
+    "subject": "Math f",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Abdulrahman Dkhil",
+        "studentId": 1,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Amna Alkarami",
+        "studentId": 85,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-08T14:28:57.392Z"
+  },
+  {
+    "id": "session_6d6qwjs8",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "16:00 - 17:00",
+    "subject": "English",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-08T14:59:40.501Z"
+  },
+  {
+    "id": "session_m4tms9dz",
+    "teacherName": "Mariam Abushiha",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "jehad",
+        "studentId": 156,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9035,8 +9236,8 @@
         "amount": 0
       },
       {
-        "name": "Abdelrahim Khalifa",
-        "studentId": 72,
+        "name": "Mohamed abuamer",
+        "studentId": 41,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9047,6 +9248,100 @@
         "priceTag": 0,
         "amount": 0
       },
+      {
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-08T16:07:59.060Z"
+  },
+  {
+    "id": "session_d6zkj5hy",
+    "teacherName": "Ahmouda Masoud",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Economics Hl",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ayar Dauki",
+        "studentId": 173,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-08T16:34:02.876Z"
+  },
+  {
+    "id": "session_kyg8qz8s",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G3",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Joud G3",
+        "studentId": 176,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-08T17:27:22.249Z"
+  },
+  {
+    "id": "session_7bf6p4da",
+    "teacherName": "Mariam Abushiha",
+    "date": "2026-11-08",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math Ol",
+    "classroom": "classroom 1",
+    "type": "Group",
+    "students": [
       {
         "name": "Abdelrahman Elkhweldi",
         "studentId": 132,
@@ -9061,8 +9356,8 @@
         "amount": 0
       },
       {
-        "name": "Abduallah Ahmed G7",
-        "studentId": 168,
+        "name": "Zakaria G12",
+        "studentId": 133,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9074,9 +9369,62 @@
         "amount": 0
       },
       {
-        "name": "Abduallah Esahwikh",
-        "studentId": 48,
-        "phone": "+218 91-2142959",
+        "name": "Yahia G12",
+        "studentId": 143,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Lukman Khazmi",
+        "studentId": 34,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 70,
+        "amount": 70
+      },
+      {
+        "name": "Ayhem G12",
+        "studentId": 161,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-08T17:39:44.791Z"
+  },
+  {
+    "id": "session_sjy6dd7i",
+    "teacherName": "Tajouri Altajouri",
+    "date": "2026-11-09",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Chemistry Hl",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Jana Shehab",
+        "studentId": 129,
+        "phone": "",
         "hours": 2,
         "grade": "Fair",
         "participation": "Moderate",
@@ -9087,24 +9435,144 @@
         "amount": 0
       }
     ],
-    "submittedAt": "2026-11-07T16:32:44.010Z"
+    "submittedAt": "2026-11-10T13:46:18.091Z"
   },
   {
-    "id": "session_krymeszy",
-    "teacherName": "Tayseer Al-shwige",
-    "date": "2026-11-08",
-    "schoolName": "dfgdfgd",
-    "grade": "G5",
-    "timeWindow": "12:00 - 13:00 - 14:00 - 15:00",
-    "subject": "Biology Ol",
+    "id": "session_l97g0kz6",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-09",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      }
+    ],
+    "submittedAt": "2026-11-10T13:47:37.142Z"
+  },
+  {
+    "id": "session_jfb0ys3k",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-10",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      }
+    ],
+    "submittedAt": "2026-11-10T13:50:12.284Z"
+  },
+  {
+    "id": "session_ekm82orf",
+    "teacherName": "Mohammed Elharris",
+    "date": "2026-11-10",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Chemistry Ol",
     "classroom": "classroom 2",
     "type": "Group",
     "students": [
       {
-        "name": "Abdelallah Ben Zahra",
-        "studentId": 101,
+        "name": "Ayhem G12",
+        "studentId": 161,
         "phone": "",
-        "hours": 3,
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      },
+      {
+        "name": "Ayhem Elezabi",
+        "studentId": 131,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-10T13:52:27.989Z"
+  },
+  {
+    "id": "session_i298dd1a",
+    "teacherName": "Mariam Abushiha",
+    "date": "2026-11-10",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:00 - 18:00 - 19:00 - 20:00",
+    "subject": "Math",
+    "classroom": "classroom 1",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 4,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9114,10 +9582,10 @@
         "amount": 0
       },
       {
-        "name": "Abdelaziz Kareem",
-        "studentId": 135,
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
         "phone": "",
-        "hours": 3,
+        "hours": 4,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9127,10 +9595,10 @@
         "amount": 0
       },
       {
-        "name": "Abdelhafiz",
-        "studentId": 57,
+        "name": "Mohamed abuamer",
+        "studentId": 41,
         "phone": "",
-        "hours": 3,
+        "hours": 4,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9140,23 +9608,10 @@
         "amount": 0
       },
       {
-        "name": "Abdelkader Eleerfaly",
-        "studentId": 70,
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
         "phone": "",
-        "hours": 3,
-        "grade": "Fair",
-        "participation": "Moderate",
-        "absent": false,
-        "note": "",
-        "discount": "",
-        "priceTag": 500,
-        "amount": 500
-      },
-      {
-        "name": "Abdelraheem Khalifa",
-        "studentId": 76,
-        "phone": "",
-        "hours": 3,
+        "hours": 4,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9165,11 +9620,1061 @@
         "priceTag": 0,
         "amount": 0
       },
+      {
+        "name": "jehad",
+        "studentId": 156,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Hala Galouta G10",
+        "studentId": 177,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Dania Twar G10",
+        "studentId": 178,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Taleen Elhasy G10",
+        "studentId": 179,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Haneen G10",
+        "studentId": 180,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Malek Soufyan G10",
+        "studentId": 157,
+        "phone": "",
+        "hours": 4,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-10T13:59:51.301Z"
+  },
+  {
+    "id": "session_6opdakem",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-10",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Mohra Abdelsalam G7",
+        "studentId": 162,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ows Abdelatty G7",
+        "studentId": 163,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohammed Elsheb G7",
+        "studentId": 171,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-10T15:52:06.059Z"
+  },
+  {
+    "id": "session_fsegvupg",
+    "teacherName": "Ahmed Said",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G3",
+    "timeWindow": "11:00 - 12:00",
+    "subject": "History Ol",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-11T14:11:35.721Z"
+  },
+  {
+    "id": "session_73u9antg",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G5",
+    "timeWindow": "13:00 - 14:00 - 15:00",
+    "subject": "History Ol",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-11T14:12:31.565Z"
+  },
+  {
+    "id": "session_sv1lt63f",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Seren G8",
+        "studentId": 140,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Moh.Abusdera",
+        "studentId": 95,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-11T15:33:03.362Z"
+  },
+  {
+    "id": "session_gg5d9o2z",
+    "teacherName": "Mohammed Elharris",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Chemistry Ol",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Abdelrahman Elkhweldi",
+        "studentId": 132,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Ayhem Elezabi",
+        "studentId": 131,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-11T15:53:48.176Z"
+  },
+  {
+    "id": "session_7wr44zxi",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "English",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-11T16:00:06.991Z"
+  },
+  {
+    "id": "session_kv0uy9fk",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-11",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math Ol",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Haya G11",
+        "studentId": 181,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-11T17:55:16.082Z"
+  },
+  {
+    "id": "session_hdtxyjhn",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-12",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "17:00 - 18:00 - 19:00",
+    "subject": "English",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-12T13:19:19.047Z"
+  },
+  {
+    "id": "session_oyalwys4",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-12",
+    "schoolName": "ism",
+    "grade": "G4",
+    "timeWindow": "12:00 - 13:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Abduallah G11",
+        "studentId": 174,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      }
+    ],
+    "submittedAt": "2026-11-12T13:20:25.899Z"
+  },
+  {
+    "id": "session_seoxwao9",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-12",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "16:30 - 17:00 - 18:30",
+    "subject": "Math",
+    "classroom": "classroom 2",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Noura Elshmakhi G9",
+        "studentId": 182,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-12T15:37:25.574Z"
+  },
+  {
+    "id": "session_fxw2hlkv",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-14",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Mohra Abdelsalam G7",
+        "studentId": 162,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ows Abdelatty G7",
+        "studentId": 163,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-14T15:39:11.044Z"
+  },
+  {
+    "id": "session_yc1pp2hv",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-14",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "18:00 - 19:30",
+    "subject": "Math",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Noura Elshmakhi G9",
+        "studentId": 182,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-14T16:49:28.839Z"
+  },
+  {
+    "id": "session_gxhqvkmq",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-15",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-15T16:03:26.042Z"
+  },
+  {
+    "id": "session_qnu84z9j",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-15",
+    "schoolName": "ism",
+    "grade": "G6",
+    "timeWindow": "18:00 - 19:30",
+    "subject": "Math Ol",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Mohammed Alkarami",
+        "studentId": 66,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-15T17:47:42.185Z"
+  },
+  {
+    "id": "session_ftk4b6xq",
+    "teacherName": "Tayseer Al-shwige",
+    "date": "2026-11-15",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "Accounting Hl",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "jehad",
+        "studentId": 156,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "yasmine G10",
+        "studentId": 160,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-15T17:50:58.309Z"
+  },
+  {
+    "id": "session_ulkimoeq",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-16",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T15:35:05.248Z"
+  },
+  {
+    "id": "session_ci338vc4",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "17:00 - 18:30",
+    "subject": "English",
+    "classroom": "classroom 2",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "jehad",
+        "studentId": 156,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "yasmine G10",
+        "studentId": 160,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T15:38:37.589Z"
+  },
+  {
+    "id": "session_rpx14w1q",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "English",
+    "classroom": "classroom 2",
+    "type": "Group",
+    "students": [
+      {
+        "name": "yasmine G10",
+        "studentId": 160,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "jehad",
+        "studentId": 156,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T15:42:11.722Z"
+  },
+  {
+    "id": "session_z5vykiul",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Physics OL",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      },
+      {
+        "name": "Abdelgadir G11",
+        "studentId": 183,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T15:45:39.710Z"
+  },
+  {
+    "id": "session_xkfrgmpo",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Seren G8",
+        "studentId": 140,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 100,
+        "amount": 100
+      }
+    ],
+    "submittedAt": "2026-11-17T16:20:25.774Z"
+  },
+  {
+    "id": "session_29y2cmsu",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Science",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Noura Elshmakhi G9",
+        "studentId": 182,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T16:22:15.273Z"
+  },
+  {
+    "id": "session_z6mw8q0b",
+    "teacherName": "Mariam Abushiha",
+    "date": "2026-11-17",
+    "schoolName": "ism",
+    "grade": "G12",
+    "timeWindow": "16:00 - 17:00",
+    "subject": "Math Ol",
+    "classroom": "classroom 1",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Lukman Khazmi",
+        "studentId": 34,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 70,
+        "amount": 70
+      },
+      {
+        "name": "Ayhem G12",
+        "studentId": 161,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      },
+      {
+        "name": "Mohammed Mansor",
+        "studentId": 136,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-17T17:16:26.065Z"
+  },
+  {
+    "id": "session_bpik7doe",
+    "teacherName": "Mohammed Elharris",
+    "date": "2026-11-18",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "15:00 - 16:00",
+    "subject": "Business Hl",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
       {
         "name": "Abdelrahim Khalifa",
         "studentId": 72,
         "phone": "",
-        "hours": 3,
+        "hours": 1,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9179,22 +10684,129 @@
         "amount": 0
       }
     ],
-    "submittedAt": "2026-11-08T16:36:58.783Z"
+    "submittedAt": "2026-11-18T13:34:45.476Z"
   },
   {
-    "id": "session_l0e5whig",
-    "teacherName": "Rahaf Bensaleh",
-    "date": "2026-11-09",
-    "schoolName": "1234512345",
-    "grade": "G4",
-    "timeWindow": "11:00 - 12:00 - 13:00",
-    "subject": "Arabic",
-    "classroom": "classroom 2",
+    "id": "session_ffq1lb2t",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-18",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-18T15:14:45.875Z"
+  },
+  {
+    "id": "session_vduok4it",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-18",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
     "type": "Group",
     "students": [
       {
-        "name": "Zena 11",
-        "studentId": 84,
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 100,
+        "amount": 100
+      },
+      {
+        "name": "Seren G8",
+        "studentId": 140,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-18T15:41:43.732Z"
+  },
+  {
+    "id": "session_rkm6xpy5",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-18",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Science",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Noura Elshmakhi G9",
+        "studentId": 182,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-18T18:16:14.602Z"
+  },
+  {
+    "id": "session_y43wkqcd",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-19",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "Science",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Noura Elshmakhi G9",
+        "studentId": 182,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9206,8 +10818,127 @@
         "amount": 0
       },
       {
-        "name": "Zekry G5",
-        "studentId": 138,
+        "name": "Adam Furjani",
+        "studentId": 194,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-19T16:26:53.636Z"
+  },
+  {
+    "id": "session_yiw62900",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-19",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Physics Hl",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "reem treash",
+        "studentId": 200,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "remaz terbagya",
+        "studentId": 199,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "areen bunhessen",
+        "studentId": 198,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "lureen garbaa",
+        "studentId": 197,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "lina elshredi",
+        "studentId": 196,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "lara falah",
+        "studentId": 195,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-19T18:14:29.512Z"
+  },
+  {
+    "id": "session_k0ro41lj",
+    "teacherName": "Ahmouda Masoud",
+    "date": "2026-11-20",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Economics Hl",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "yasmine G10",
+        "studentId": 160,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9232,8 +10963,8 @@
         "amount": 0
       },
       {
-        "name": "Zein Gerwash",
-        "studentId": 56,
+        "name": "Taleen Elhasy G10",
+        "studentId": 179,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9245,8 +10976,8 @@
         "amount": 0
       },
       {
-        "name": "Zakaria G8",
-        "studentId": 146,
+        "name": "Yamin Dernawi",
+        "studentId": 100,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9254,12 +10985,38 @@
         "absent": false,
         "note": "",
         "discount": "",
-        "priceTag": 550,
-        "amount": 550
+        "priceTag": 0,
+        "amount": 0
       },
       {
-        "name": "Zakaria G12",
-        "studentId": 133,
+        "name": "Malek Soufyan G10",
+        "studentId": 157,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "jehad",
+        "studentId": 156,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9271,22 +11028,194 @@
         "amount": 0
       }
     ],
-    "submittedAt": "2026-11-09T04:09:18.674Z"
+    "submittedAt": "2026-11-21T13:53:31.632Z"
   },
   {
-    "id": "session_20kjw04g",
+    "id": "session_yg8t2986",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-21",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "13:00 - 14:00 - 15:00",
+    "subject": "Math",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Tulip Halab",
+        "studentId": 25,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-21T15:17:24.605Z"
+  },
+  {
+    "id": "session_efgkf7ks",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-21",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "18:00 - 19:30",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ayar Dauki",
+        "studentId": 173,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Taleen Elhasy G10",
+        "studentId": 179,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "yasmine G10",
+        "studentId": 160,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-21T17:41:19.430Z"
+  },
+  {
+    "id": "session_b6swthsg",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-21",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Malek Soufyan G10",
+        "studentId": 157,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-21T17:42:52.902Z"
+  },
+  {
+    "id": "session_vadpqsqz",
     "teacherName": "Sarah Atajouri",
-    "date": "2026-11-09",
-    "schoolName": "sdfdsfsf",
-    "grade": "G5",
-    "timeWindow": "12:00 - 13:00 - 14:00",
-    "subject": "Biology Ol",
+    "date": "2026-11-21",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "17:00 - 18:00 - 19:00",
+    "subject": "Science",
     "classroom": "classroom 3",
     "type": "Group",
     "students": [
       {
-        "name": "Yousef Elharis",
-        "studentId": 29,
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9296,10 +11225,77 @@
         "discount": "",
         "priceTag": 0,
         "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-21T17:49:38.743Z"
+  },
+  {
+    "id": "session_5uyhcque",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-22",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-22T16:54:48.140Z"
+  },
+  {
+    "id": "session_a1gdm148",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-22",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
       },
       {
-        "name": "Yousef Abushiha",
-        "studentId": 112,
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 100,
+        "amount": 100
+      },
+      {
+        "name": "Seren G8",
+        "studentId": 140,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9309,12 +11305,26 @@
         "discount": "",
         "priceTag": 0,
         "amount": 0
-      },
+      }
+    ],
+    "submittedAt": "2026-11-22T16:56:14.776Z"
+  },
+  {
+    "id": "session_69wwi0tc",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-22",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "18:00 - 19:30",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
       {
-        "name": "Yousef abushiha",
-        "studentId": 104,
-        "phone": "+218 92-9872013",
-        "hours": 2,
+        "name": "Zeina Shershary",
+        "studentId": 31,
+        "phone": "",
+        "hours": 1.5,
         "grade": "Fair",
         "participation": "Moderate",
         "absent": false,
@@ -9324,8 +11334,209 @@
         "amount": 0
       },
       {
-        "name": "yassen abuammer",
-        "studentId": 147,
+        "name": "yasmine G10",
+        "studentId": 160,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-22T17:54:59.330Z"
+  },
+  {
+    "id": "session_03ypv2ag",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-23",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Lareen Tarek G7",
+        "studentId": 152,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-23T15:43:23.228Z"
+  },
+  {
+    "id": "session_zvqsrndd",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-23",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Lareen Tarek G7",
+        "studentId": 152,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-23T15:44:35.238Z"
+  },
+  {
+    "id": "session_n479jrqr",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-23",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Math",
+    "classroom": "Private",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Tulip Halab",
+        "studentId": 25,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-23T16:57:09.967Z"
+  },
+  {
+    "id": "session_s0bf9ezd",
+    "teacherName": "Mohammed Elharris",
+    "date": "2026-11-23",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Chemistry Hl",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Yahia Elshreif G11",
+        "studentId": 165,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 650,
+        "amount": 650
+      }
+    ],
+    "submittedAt": "2026-11-23T17:40:01.814Z"
+  },
+  {
+    "id": "session_t3fq0h2u",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-24",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Mohra Abdelsalam G7",
+        "studentId": 162,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ows Abdelatty G7",
+        "studentId": 163,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-24T15:24:33.467Z"
+  },
+  {
+    "id": "session_j7x0sfzb",
+    "teacherName": "Ahmouda Masoud",
+    "date": "2026-11-24",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "17:00 - 18:00 - 19:00",
+    "subject": "Economics Hl",
+    "classroom": "classroom 2",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Zeina Shershary",
+        "studentId": 31,
         "phone": "",
         "hours": 2,
         "grade": "Fair",
@@ -9348,8 +11559,607 @@
         "discount": "",
         "priceTag": 0,
         "amount": 0
+      },
+      {
+        "name": "Taleen Elhasy G10",
+        "studentId": 179,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "jehad",
+        "studentId": 156,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Mohamed abuamer",
+        "studentId": 41,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "ayhem Abulayha G10",
+        "studentId": 175,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Yamen Dernawi G10",
+        "studentId": 158,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Nouri Tarhouni G10",
+        "studentId": 202,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
       }
     ],
-    "submittedAt": "2026-11-09T04:55:58.656Z"
+    "submittedAt": "2026-11-24T16:46:33.532Z"
+  },
+  {
+    "id": "session_6o4heahe",
+    "teacherName": "Ahmouda Masoud",
+    "date": "2026-11-24",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "18:00 - 19:00 - 20:00",
+    "subject": "Economics Ol",
+    "classroom": "classroom 2",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Lareen Tlala G10",
+        "studentId": 203,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-24T17:36:20.648Z"
+  },
+  {
+    "id": "session_cuge3o4i",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-24",
+    "schoolName": "ism",
+    "grade": "G11",
+    "timeWindow": "14:00 - 15:00 - 16:00",
+    "subject": "Math",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Haya G11",
+        "studentId": 181,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-24T17:38:50.767Z"
+  },
+  {
+    "id": "session_d32hd36t",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-25",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "12:00 - 13:00 - 14:00 - 15:00 - 16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 3,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 6,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 100,
+        "amount": 100
+      },
+      {
+        "name": "Humam g8",
+        "studentId": 204,
+        "phone": "",
+        "hours": 6,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-25T16:22:45.406Z"
+  },
+  {
+    "id": "session_9mir5dpc",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-25",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "12:00 - 13:00 - 14:00 - 15:00 - 16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 6,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 100,
+        "amount": 100
+      },
+      {
+        "name": "Humam g8",
+        "studentId": 204,
+        "phone": "",
+        "hours": 3,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-25T16:24:53.133Z"
+  },
+  {
+    "id": "session_3st1zsv0",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-25",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "15:00 - 16:00 - 17:00 - 18:00",
+    "subject": "Math",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Adam Furjani",
+        "studentId": 194,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Tulip Halab",
+        "studentId": 25,
+        "phone": "",
+        "hours": 3,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Salam Zreba G9",
+        "studentId": 205,
+        "phone": "",
+        "hours": 3,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-25T16:46:04.531Z"
+  },
+  {
+    "id": "session_k40tww28",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-26",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "14:00 - 15:00 - 16:00",
+    "subject": "English",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Ahmed Abusdera",
+        "studentId": 92,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Humam g8",
+        "studentId": 204,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-26T15:19:06.874Z"
+  },
+  {
+    "id": "session_jf7yjy9u",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-26",
+    "schoolName": "ism",
+    "grade": "G6",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Mohammed Alkarami",
+        "studentId": 66,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-26T16:23:17.546Z"
+  },
+  {
+    "id": "session_nwipqvbn",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-26",
+    "schoolName": "ism",
+    "grade": "G10",
+    "timeWindow": "16:00 - 17:30",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Mohammed Arebe",
+        "studentId": 82,
+        "phone": "",
+        "hours": 1.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-26T16:52:04.897Z"
+  },
+  {
+    "id": "session_7hu1tsqk",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-28",
+    "schoolName": "ism",
+    "grade": "G7",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "English",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Mohra Abdelsalam G7",
+        "studentId": 162,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 550,
+        "amount": 550
+      },
+      {
+        "name": "Ows Abdelatty G7",
+        "studentId": 163,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-28T14:17:32.233Z"
+  },
+  {
+    "id": "session_tg2fxr29",
+    "teacherName": "Sarah Atajouri",
+    "date": "2026-11-28",
+    "schoolName": "ism",
+    "grade": "G6",
+    "timeWindow": "15:00 - 16:00",
+    "subject": "Math",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Mohammed Alkarami",
+        "studentId": 66,
+        "phone": "",
+        "hours": 1,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-28T14:19:35.644Z"
+  },
+  {
+    "id": "session_9zbx6r1d",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-28",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "17:00 - 18:00 - 19:00",
+    "subject": "English",
+    "classroom": "classroom 3",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Ezz el mselati",
+        "studentId": 69,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 700,
+        "amount": 700
+      },
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-28T17:14:35.442Z"
+  },
+  {
+    "id": "session_r4ekt9on",
+    "teacherName": "Essam Zabati",
+    "date": "2026-11-29",
+    "schoolName": "ism",
+    "grade": "G8",
+    "timeWindow": "16:00 - 17:00 - 18:00",
+    "subject": "Science",
+    "classroom": "classroom 2",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Zakaria G8",
+        "studentId": 146,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-29T15:17:05.274Z"
+  },
+  {
+    "id": "session_r2cqtr9t",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-29",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "15:00 - 16:00 - 17:00 - 18:30",
+    "subject": "Science",
+    "classroom": "classroom 4",
+    "type": "Group",
+    "students": [
+      {
+        "name": "Adam Furjani",
+        "studentId": 194,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Tulip Halab",
+        "studentId": 25,
+        "phone": "",
+        "hours": 3.5,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-29T15:26:45.691Z"
+  },
+  {
+    "id": "session_43fryf6j",
+    "teacherName": "Omar Eludia",
+    "date": "2026-11-30",
+    "schoolName": "ism",
+    "grade": "G9",
+    "timeWindow": "15:00 - 16:00 - 17:00",
+    "subject": "Science",
+    "classroom": "classroom 4",
+    "type": "Private",
+    "students": [
+      {
+        "name": "Adam Furjani",
+        "studentId": 194,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      },
+      {
+        "name": "Tulip Halab",
+        "studentId": 25,
+        "phone": "",
+        "hours": 2,
+        "grade": "Fair",
+        "participation": "Moderate",
+        "absent": false,
+        "note": "",
+        "discount": "",
+        "priceTag": 0,
+        "amount": 0
+      }
+    ],
+    "submittedAt": "2026-11-30T14:38:44.013Z"
   }
 ]

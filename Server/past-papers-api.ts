@@ -69,6 +69,7 @@ export default function (app) {
         emailAddress: req.body.emailAddress || '',
         curriculum: req.body.curriculum || '',
         gradeLevel: req.body.gradeLevel || '',
+        currency: req.body.currency || '',
         price: numOrNull(req.body.price),
         amountDue: numOrNull(req.body.amountDue),
         paidAmount: numOrNull(req.body.paidAmount),
@@ -109,7 +110,7 @@ export default function (app) {
       const entries = readJson(papersFile, []);
       const idx = entries.findIndex(e => e.id === id);
       if (idx === -1) return res.status(404).json({ error: 'Past paper not found.' });
-      const allowed = ['studentName', 'phoneNumber', 'emailAddress', 'curriculum', 'gradeLevel'];
+      const allowed = ['studentName', 'phoneNumber', 'emailAddress', 'curriculum', 'gradeLevel', 'currency'];
       for (const key of allowed) {
         if (req.body[key] !== undefined) {
           entries[idx][key] = req.body[key];

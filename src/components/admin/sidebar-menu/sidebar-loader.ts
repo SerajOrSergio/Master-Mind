@@ -57,6 +57,39 @@ fetch('/src/components/admin/sidebar-menu/sidebar.html')
     }
     setActiveSidebarLink();
 
+    // Mun tree: the payment pages sit under the Mun row with a rail + bullets.
+    // The chevron expands/collapses the group, the choice is remembered, and
+    // the parent stays highlighted while one of its child pages is open.
+    (function setupMunSubmenu() {
+      const MUN_COLLAPSED_KEY = 'adminMunMenuCollapsedV2';
+      document.querySelectorAll('.sidebar .mun-menu-group').forEach(function(group) {
+        const hasActiveChild = !!group.querySelector('.mun-submenu .nav-link.active');
+        // Login/default state: the Mun tree starts collapsed so the payment
+        // pages are not always pushed into the menu. It only opens by itself
+        // when one of the child payment pages is the page currently open; the
+        // Mun registration page keeps it folded until the chevron is clicked.
+        let stored: string | null = null;
+        try { stored = localStorage.getItem(MUN_COLLAPSED_KEY); } catch (e) { stored = null; }
+        const collapsed = stored === null ? true : stored === '1';
+        group.classList.toggle('mun-collapsed', collapsed && !hasActiveChild);
+
+        const chevron = group.querySelector('.mun-menu-chevron');
+        if (chevron) {
+          chevron.addEventListener('click', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const nowCollapsed = group.classList.toggle('mun-collapsed');
+            try { localStorage.setItem(MUN_COLLAPSED_KEY, nowCollapsed ? '1' : '0'); } catch (e) { /* private mode */ }
+          });
+        }
+
+        if (hasActiveChild) {
+          const parent = group.querySelector('.nav-link');
+          if (parent && !parent.classList.contains('active')) parent.classList.add('active');
+        }
+      });
+    })();
+
     // Scroll whichever sidebar contains the active link so the menu shows the
     // page you are on (Settings, Subscription, etc.) without manual scrolling.
     // Only moves when the active link is out of view, so manual scrolling is

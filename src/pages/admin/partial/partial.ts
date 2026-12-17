@@ -244,10 +244,28 @@ async function admi_renderPartialPayments(partials) {
 }
 
 
+// Deep link from the header bell (?open=1): expand the newest pending card
+// and scroll it into view.
+function admi_partial_expandFirstCardFromQuery() {
+  if (new URLSearchParams(location.search).get('open') !== '1') return;
+  const list = document.getElementById('partialPaymentsList');
+  const card = list ? (list.querySelector('.payment-card') as HTMLElement) : null;
+  if (!card) return;
+  const group = card.closest('.payments-group') as HTMLElement | null;
+  if (group) group.classList.remove('collapsed');
+  const yearSection = card.closest('.payments-year-section') as HTMLElement | null;
+  if (yearSection) yearSection.classList.remove('collapsed');
+  if (card.classList.contains('collapsed')) {
+    (card.querySelector('.payment-card-header') as HTMLElement | null)?.click();
+  }
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 async function admi_loadPartialPayments() {
   const payments = await adm_part_admi_fetchJson('/database/teacher-portal/payments.json');
   const partials = payments.filter(p => String(p.status || '').trim().toLowerCase() === 'partial');
   await admi_renderPartialPayments(partials);
+  admi_partial_expandFirstCardFromQuery();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
